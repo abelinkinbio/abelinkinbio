@@ -209,8 +209,8 @@ for (const city of cities) {
     function makeIcon() {
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="34" viewBox="0 0 24 34">'
         + '<path d="M12 33 C12 33 1 19 1 12 C1 5.82 5.82 1 12 1 C18.18 1 23 5.82 23 12 C23 19 12 33 12 33Z" '
-        + 'fill="#1A1A2E" stroke="#F5F0E8" stroke-width="1.5"/>'
-        + '<circle cx="12" cy="11" r="4" fill="#F5F0E8"/>'
+        + 'fill="var(--color-text)" stroke="var(--color-bg)" stroke-width="1.5"/>'
+        + '<circle cx="12" cy="11" r="4" fill="var(--color-bg)"/>'
         + '</svg>';
 
       return L.divIcon({
