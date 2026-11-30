@@ -25,7 +25,7 @@ const sorted = posts.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date
           {post.data.tags.length > 0 && (
             <div class="post-tags">
               {post.data.tags.map((tag: string) => (
-                <span class="tag tag-purple">{tag}</span>
+                <span class="tag tag-accent">{tag}</span>
               ))}
             </div>
           )}
