@@ -6,7 +6,9 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    date: z.coerce.date(),
+    // Optional. A missing date does not drop the post. List pages sort
+    // undated posts after dated ones (treated as oldest) and break ties by title.
+    date: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     // Cover or hero for link previews. Site path or absolute URL.
     // Pages without one use public/og.png.
