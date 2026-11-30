@@ -54,8 +54,8 @@ const globeCities = cities.map((city) => ({
   var R = cssW * 0.43, cxG = cssW / 2, cyG = cssH / 2;
   // Canvas fillStyle does not resolve custom properties. Graticule and
   // coasts keep their previous alphas of sky; grid-subtle is 50% and
-  // would redraw those lines heavier. Land was an untokend grid blue.
-  // The disc was an untokend near-paper cream, so it uses the canvas.
+  // would redraw those lines heavier. Land and the city beacons were
+  // blues, so they use sky. The disc was a near-paper cream.
   function cssColor(expr) {
     var el = document.createElement('span');
     el.style.color = expr;
@@ -70,7 +70,7 @@ const globeCities = cities.map((city) => ({
     grat: cssColor('color-mix(in srgb, var(--color-sky) 18%, transparent)'),
     land: cssColor('var(--color-sky)'),
     coast: cssColor('color-mix(in srgb, var(--color-sky) 35%, transparent)'),
-    beacon: cssColor('var(--color-interactive)')
+    beacon: cssColor('var(--color-sky)')
   };
 
   var projection = d3.geoOrthographic().scale(R).translate([cxG,cyG]).clipAngle(90).rotate([40,-20]);

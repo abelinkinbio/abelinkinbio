@@ -32,7 +32,7 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `POST /api/livedin/recommend` | `worker/index.ts` |
 | `/404` | `src/pages/404.astro` |
 
-`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/BadIdeas.astro`. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
+`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro`. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 
