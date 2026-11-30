@@ -14,7 +14,7 @@ const pinnedProjects = allProjects
 // Get recent blog posts (max 4)
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = allPosts
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title))
   .slice(0, 4);
 
 // Status tag color
