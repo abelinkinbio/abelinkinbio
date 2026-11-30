@@ -2,7 +2,7 @@
 
 Static Astro site (`output: "static"` in `astro.config.mjs`). `npm run deploy` runs `astro build && wrangler deploy`. Cloudflare Workers serves `./dist` as assets (`wrangler.jsonc`, Worker name `abelinkinbio`, `not_found_handling: "404-page"`). `worker/index.ts` handles `POST /api/livedin/recommend` only (`assets.run_worker_first` is `/api/*`). `astro build` writes `.cache/livedin-catalog.json` from the lived-in collection; the worker bundles that file, so build before `wrangler dev` or `wrangler deploy`. `askModel` sends that Workers AI call through AI Gateway `livedin` (create that gateway first; only id `default` is auto-created), including on the `previews` AI binding.
 
-`src/styles/blueprint.css` is the only theme (paper canvas, sky grid, graphite ink, coral accent). No dark mode.
+`src/styles/blueprint.css` is the only theme (cream paper, blue grid, black accents). No dark mode.
 
 ## Commands
 
@@ -32,7 +32,7 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `POST /api/livedin/recommend` | `worker/index.ts` |
 | `/404` | `src/pages/404.astro` |
 
-`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro`. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
+`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/BadIdeas.astro`. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 
