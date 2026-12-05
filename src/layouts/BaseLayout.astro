@@ -4,6 +4,8 @@
 // No dark mode. Blue dot grid. Black accents.
 // ─────────────────────────────────────────────────────────────
 
+import CoffeeStatus from '../components/CoffeeStatus.astro';
+
 interface Props {
   title: string;
   description?: string;
@@ -74,7 +76,10 @@ const imageIsDefault = imageUrl === defaultImage;
 
     <header class="site-header">
       <div class="site-header-inner">
-        <a href="/" class="logo">@abelinkinbio</a>
+        <div class="logo-stack">
+          <a href="/" class="logo">@abelinkinbio</a>
+          <CoffeeStatus />
+        </div>
         <nav class="nav">
           <a href="/" class:list={[{ active: activeNav === 'home' }]}>Home</a>
           <a href="/bio" class:list={[{ active: activeNav === 'bio' }]}>Bio</a>
