@@ -145,33 +145,15 @@ article { max-width: none; }
 .globe-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.65rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.1em; }
 .globe-hint { font-size: 0.55rem; color: var(--color-grid); text-transform: uppercase; letter-spacing: 0.1em; margin-top: var(--space-xs); text-align: center; }
 
-/* ─── BAD IDEAS — grid → physics collapse ──────────────────── */
-.bad-ideas-container { position: relative; }
-.bad-ideas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-.bad-ideas-grid.collapsed { display: block; overflow: hidden; }
-.bad-ideas-grid.collapsed .bi-card { position: absolute; pointer-events: none; }
-.bi-card { border: 1px solid var(--color-border); background: var(--color-bg); padding: 14px 16px; cursor: pointer; transition: border-color var(--transition-fast); user-select: none; }
-.bi-card:hover { border-color: var(--color-text); }
-.bi-card-inner { display: flex; align-items: center; gap: 12px; }
-.bi-card-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--color-grid); }
-.bi-card-icon svg { width: 18px; height: 18px; }
-.bi-card-lines { flex: 1; display: flex; flex-direction: column; gap: 5px; }
-.bi-card-line { height: 4px; background: var(--color-border); border-radius: 1px; }
-.bi-card-line:nth-child(1) { width: 70%; }
-.bi-card-line:nth-child(2) { width: 90%; }
-.bi-card-line:nth-child(3) { width: 50%; }
-
 /* ─── RESPONSIVE ────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr 1fr; }
   .split-section { grid-template-columns: 1fr; }
-  .bad-ideas-grid { grid-template-columns: repeat(2, 1fr); }
   .site-header-inner { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
   .nav { flex-wrap: wrap; gap: var(--space-md); }
   h1 { font-size: 2rem; } h2 { font-size: 1.5rem; }
 }
 @media (max-width: 480px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .bad-ideas-grid { grid-template-columns: 1fr; }
   .site-container { padding: var(--space-md); }
 }

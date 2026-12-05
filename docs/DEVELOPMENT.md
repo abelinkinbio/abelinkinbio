@@ -36,7 +36,7 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `GET /api/coffee/heatmap` | `worker/coffee.ts` |
 | `/404` | `src/pages/404.astro` |
 
-`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/BadIdeas.astro`. `src/components/CoffeeStatus.astro` sits under the `@abelinkinbio` handle on every page and links to `/blog/is-abe-caffeinated`. That post renders `src/components/CoffeeHeatmap.astro` above the note. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
+`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro`. `src/components/CoffeeStatus.astro` sits under the `@abelinkinbio` handle on every page and links to `/blog/is-abe-caffeinated`. Hover swaps the words to "how this works" and shows a small arrow. That post renders `src/components/CoffeeHeatmap.astro` above the note. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 
