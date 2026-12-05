@@ -1,18 +1,21 @@
 ---
-// Home page only. The pixel cat stays hidden until the visitor reaches
-// the bottom of the page, then pops up from the bottom edge like a toast
-// and stays visible if they scroll back up.
-const src = '/images/mascot/pixel-cat.svg';
+// Home page only. When the visitor reaches the bottom, a small pixel cat
+// runs in from the right, waves, and runs back off. Once per page load.
+const src = '/images/mascot/pixel-cat-sheet.png';
 ---
 
 <div class="mascot-layer" aria-hidden="true">
   <div class="mascot" data-mascot="cat">
-    <img src={src} width="63" height="53" alt="" decoding="async" draggable="false" />
+    <div
+      class="mascot-sprite"
+      data-frame="run-a"
+      style={`background-image: url(${src})`}
+    ></div>
   </div>
 </div>
 
 <style is:global>
-  /* Fixed layer never takes clicks, so footer and nav links stay usable. */
+  /* Fixed layer never takes clicks, so the footer stays usable. */
   .mascot-layer {
     position: fixed;
     inset: 0;
@@ -24,48 +27,26 @@ const src = '/images/mascot/pixel-cat.svg';
   .mascot {
     --mascot-bottom: 3.5rem;
     position: absolute;
-    right: max(1rem, calc((100vw - 960px) / 2 + 1rem));
+    right: 0.5rem;
     bottom: var(--mascot-bottom);
-    opacity: 0;
-    transform: translateY(calc(100% + var(--mascot-bottom)));
-    transition:
-      transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1),
-      opacity 0.28s ease;
+    transform: translateX(calc(100% + 1rem));
   }
 
-  .mascot img {
-    display: block;
-    width: auto;
-    height: 106px;
-    user-select: none;
-    /* Pixel-grid SVG. pixelated keeps a swapped-in PNG on the same grid. */
+  /* 1 CSS pixel per source pixel. The sheet is five 42×35 frames. */
+  .mascot-sprite {
+    width: 42px;
+    height: 35px;
+    background-repeat: no-repeat;
+    background-size: 210px 35px;
+    background-position: 0 0;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
 
-  .mascot.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mascot,
-    .mascot.is-visible {
-      transform: none;
-      transition: opacity 0.2s linear;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .mascot { right: 0.75rem; }
-    .mascot img { height: 76px; }
-  }
-
-  /* The globe hint is centered and nearly full-bleed on the smallest phones. */
-  @media (max-width: 340px) {
-    .mascot { right: 0.35rem; }
-    .mascot img { height: 64px; }
-  }
+  .mascot-sprite[data-frame="run-b"] { background-position: -42px 0; }
+  .mascot-sprite[data-frame="wave-1"] { background-position: -84px 0; }
+  .mascot-sprite[data-frame="wave-2"] { background-position: -126px 0; }
+  .mascot-sprite[data-frame="wave-3"] { background-position: -168px 0; }
 
   @media print {
     .mascot-layer { display: none; }
@@ -74,20 +55,28 @@ const src = '/images/mascot/pixel-cat.svg';
 
 <script>
   const cat = document.querySelector<HTMLElement>('[data-mascot="cat"]');
+  const sprite = cat?.querySelector<HTMLElement>('.mascot-sprite');
 
-  if (cat) {
+  if (cat && sprite) {
     const footer = document.querySelector<HTMLElement>('.site-footer');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const EDGE = 12;
-    let shown = false;
+    const OFF = 'translateX(calc(100% + 1rem))';
+    let played = false;
     let ticking = false;
     let userScrolled = false;
 
-    // Rest just above the footer so the cat never covers that row.
     const place = () => {
       if (!footer) return;
-      const gap = 6;
-      cat.style.setProperty('--mascot-bottom', `${Math.round(footer.offsetHeight + gap)}px`);
+      // Whole sprite sits above the footer for every frame of the run.
+      cat.style.setProperty('--mascot-bottom', `${Math.round(footer.offsetHeight + 4)}px`);
     };
+
+    const setFrame = (name: string) => {
+      sprite.dataset.frame = name;
+    };
+
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const atBottom = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
@@ -95,20 +84,67 @@ const src = '/images/mascot/pixel-cat.svg';
       return y >= maxScroll - EDGE;
     };
 
+    const runCycle = () => {
+      let step = 0;
+      setFrame('run-a');
+      return window.setInterval(() => {
+        step += 1;
+        setFrame(step % 2 ? 'run-b' : 'run-a');
+      }, 90);
+    };
+
+    const play = async () => {
+      place();
+      if (reduce) {
+        setFrame('wave-2');
+        cat.style.transform = 'translateX(0)';
+        cat.style.opacity = '0';
+        cat.style.transition = 'opacity 180ms linear';
+        await wait(30);
+        cat.style.opacity = '1';
+        await wait(880);
+        cat.style.opacity = '0';
+        await wait(200);
+        cat.style.visibility = 'hidden';
+        return;
+      }
+
+      cat.style.opacity = '1';
+      let steps = runCycle();
+      const runIn = cat.animate(
+        [{ transform: OFF }, { transform: 'translateX(0)' }],
+        { duration: 460, easing: 'ease-out', fill: 'forwards' },
+      );
+      await runIn.finished;
+      window.clearInterval(steps);
+
+      for (const frame of ['wave-1', 'wave-3', 'wave-2', 'wave-3', 'wave-1']) {
+        setFrame(frame);
+        await wait(frame === 'wave-2' ? 220 : 130);
+      }
+
+      steps = runCycle();
+      const runOut = cat.animate(
+        [{ transform: 'translateX(0)' }, { transform: OFF }],
+        { duration: 420, easing: 'ease-in', fill: 'forwards' },
+      );
+      await runOut.finished;
+      window.clearInterval(steps);
+      cat.style.visibility = 'hidden';
+    };
+
     const update = () => {
       ticking = false;
       place();
-      if (shown) return;
-      // Wait for layout unless the visitor has actually scrolled.
+      if (played) return;
       if (!userScrolled && document.readyState !== 'complete') return;
-      if (atBottom()) {
-        shown = true;
-        cat.classList.add('is-visible');
-      }
+      if (!atBottom()) return;
+      played = true;
+      void play();
     };
 
     const onScroll = () => {
-      if (shown || ticking) return;
+      if (played || ticking) return;
       ticking = true;
       requestAnimationFrame(update);
     };
