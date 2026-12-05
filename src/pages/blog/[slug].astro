@@ -12,10 +12,14 @@ import { getCollection, render } from 'astro:content';
 // Tell Astro which pages to generate at build time
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id.replace(/\.md$/, '') },
-    props: { post },
-  }));
+  // The "What I'm Reading" post has its own route at
+  // src/pages/blog/what-im-reading/ so the shelf can replace the body.
+  return posts
+    .filter((post) => post.id.replace(/\.md$/, '') !== 'what-im-reading')
+    .map((post) => ({
+      params: { slug: post.id.replace(/\.md$/, '') },
+      props: { post },
+    }));
 }
 
 const { post } = Astro.props;

@@ -1,0 +1,108 @@
+---
+// "What I'm Reading" — the original Field Note, with its body replaced
+// by the typographic shelf and a visualized cover grid.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookSpine from '../../../components/BookSpine.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { bookPalette, bookPath, sortByReadingList, sortByReadingNow } from '../../../lib/bookStyle';
+
+const post = await getEntry('blog', 'what-im-reading');
+if (!post) throw new Error('Missing blog entry: what-im-reading');
+const { Content } = await render(post);
+
+const allBooks = await getCollection('library', ({ data }) => !data.draft);
+const reading = sortByReadingNow(allBooks.filter((b) => b.data.status === 'reading'));
+const read = sortByReadingList(allBooks.filter((b) => b.data.status === 'read'));
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} image={post.data.image} type="article" activeNav="blog">
+  <style is:global>
+    @import '../../../styles/library.css';
+  </style>
+
+  <article>
+    <div class="post-header">
+      <h1 class="post-title">{post.data.title}</h1>
+      <p style="color: var(--color-muted); font-size: 0.8rem; margin-bottom: var(--space-sm);">
+        {post.data.description}
+      </p>
+      {post.data.tags.length > 0 && (
+        <div class="post-tags">
+          {post.data.tags.map((tag: string) => (
+            <span class="tag tag-purple">{tag}</span>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="post-content">
+      <Content />
+    </div>
+
+    <div class="library-stats">
+      <div>
+        <span class="stat-number">{read.length}</span>
+        <span class="stat-label">on the shelf</span>
+      </div>
+      {reading.length > 0 && (
+        <div>
+          <span class="stat-number">{reading.length}</span>
+          <span class="stat-label">currently reading</span>
+        </div>
+      )}
+    </div>
+
+    <section class="section">
+      <div class="panel shelf-panel">
+        <span class="panel-label">shelf</span>
+        <div class="shelf-scroller">
+          <div class="shelf-track">
+            {read.map((book) => (
+              <BookSpine
+                title={book.data.title}
+                author={book.data.author}
+                href={bookPath(book.id)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel visualized-panel">
+        <span class="panel-label">visualized</span>
+        {reading.length > 0 && (
+          <p class="reading-now-line">
+            <span class="reading-now-label">reading now</span>
+            {reading.map((book, i) => (
+              <>
+                {i > 0 && <span class="reading-now-sep" aria-hidden="true">·</span>}
+                <a href={bookPath(book.id)}>{book.data.title}</a>
+              </>
+            ))}
+          </p>
+        )}
+        <div class="poster-grid">
+          {read.map((book) => {
+            const palette = bookPalette(book.data.title);
+            return (
+              <a
+                class="poster-cover"
+                href={bookPath(book.id)}
+                style={`--cover-bg:${palette.bg};--cover-fg:${palette.fg};--cover-accent:${palette.accent}`}
+              >
+                <span class="poster-cover-title">{book.data.title}</span>
+                <span class="poster-cover-author">{book.data.author}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <div style="margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border);">
+      <a href="/blog" class="btn" style="font-size: 0.65rem;">← All notes</a>
+    </div>
+  </article>
+</BaseLayout>

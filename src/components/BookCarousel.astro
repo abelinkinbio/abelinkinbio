@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  slides: string[];
+}
+
+const { title, slides } = Astro.props;
+const hasSlides = slides.length > 0;
+// Placeholder chrome only — no invented takeaways.
+const placeholders = [
+  'A visual summary will live here.',
+  'One idea per slide, few words.',
+  'Generated later with Workers AI, then edited by Abe.',
+];
+---
+
+<section class="section">
+  <div class="section-header">
+    <h2>Visual summary</h2>
+    <span class="annotation">{hasSlides ? `${slides.length} slides` : 'placeholder'}</span>
+  </div>
+  <div class="carousel" role="region" aria-label={`Visual summary of ${title}`}>
+    {hasSlides ? (
+      slides.map((src, i) => (
+        <div class="carousel-slide">
+          <img src={src} alt={`${title} visual summary, slide ${i + 1}`} />
+        </div>
+      ))
+    ) : (
+      placeholders.map((line, i) => (
+        <div class="carousel-slide">
+          <span class="carousel-placeholder-kicker">Slide {i + 1} of {placeholders.length}</span>
+          <p class="carousel-placeholder-body">{line}</p>
+        </div>
+      ))
+    )}
+  </div>
+</section>
