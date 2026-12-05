@@ -1,0 +1,215 @@
+/* Books on "What I'm Reading" — typographic shelf, visualized grid, and book pages.
+   Uses Blueprint tokens only. Cream paper, blue grid, black accents. */
+
+.library-stats {
+  display: flex;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.shelf-panel { padding-bottom: var(--space-lg); }
+
+.shelf-scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-lg) 0 var(--space-sm);
+  margin: 0 calc(var(--space-lg) * -1);
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.shelf-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 220px;
+  padding-bottom: 10px;
+  border-bottom: 8px solid var(--color-text);
+  width: max-content;
+  min-width: 100%;
+}
+
+.book-spine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--spine-w, 42px);
+  height: 200px;
+  padding: 10px 4px 8px;
+  background: var(--spine-bg, var(--color-bg-alt));
+  color: var(--spine-fg, var(--color-text));
+  border: 1px solid var(--color-text);
+  border-bottom-width: 3px;
+  text-decoration: none;
+  box-shadow: inset 2px 0 0 var(--spine-accent, var(--color-interactive));
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.book-spine:hover {
+  transform: translateY(-6px);
+  color: var(--spine-fg, var(--color-text));
+}
+
+.book-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 150px;
+}
+
+.book-spine-author {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.45rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 36px;
+}
+
+/* Visualized grid sits in the same panel chrome as the shelf. */
+.visualized-panel .poster-grid {
+  margin-top: var(--space-sm);
+}
+
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.poster-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 140px;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-text);
+  background: var(--cover-bg, var(--color-bg-alt));
+  color: var(--cover-fg, var(--color-text));
+  text-decoration: none;
+  box-shadow: inset 0 3px 0 var(--cover-accent, var(--color-interactive));
+}
+
+.poster-cover:hover { color: var(--cover-fg, var(--color-text)); }
+
+.poster-cover-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.poster-cover-author {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.book-hero {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  align-items: start;
+}
+
+.book-cover-lg {
+  width: 160px;
+  min-height: 230px;
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--color-text);
+  background: var(--cover-bg, var(--color-bg-alt));
+  color: var(--cover-fg, var(--color-text));
+  box-shadow: inset 0 4px 0 var(--cover-accent, var(--color-interactive));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.book-cover-lg .poster-cover-title { font-size: 1.35rem; }
+
+.carousel {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-sm);
+}
+
+.carousel-slide {
+  flex: 0 0 min(280px, 80vw);
+  min-height: 180px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  padding: var(--space-lg);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.carousel-placeholder-kicker {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.carousel-placeholder-body {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+
+.reading-now-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) 0.65em;
+  margin: 0 0 var(--space-lg);
+  font-size: 0.8rem;
+}
+
+.reading-now-label {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-right: 0.25em;
+}
+
+.reading-now-sep {
+  color: var(--color-muted);
+}
+
+@media (max-width: 768px) {
+  .poster-grid { grid-template-columns: repeat(2, 1fr); }
+  .book-hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .poster-grid { grid-template-columns: 1fr 1fr; }
+}

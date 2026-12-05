@@ -1,0 +1,23 @@
+---
+import { bookPalette, spineWidth } from '../lib/bookStyle';
+
+interface Props {
+  title: string;
+  author: string;
+  href: string;
+}
+
+const { title, author, href } = Astro.props;
+const palette = bookPalette(title);
+const width = spineWidth(title);
+---
+
+<a
+  class="book-spine"
+  href={href}
+  style={`--spine-bg:${palette.bg};--spine-fg:${palette.fg};--spine-accent:${palette.accent};--spine-w:${width}px`}
+  title={`${title} by ${author}`}
+>
+  <span class="book-spine-title">{title}</span>
+  <span class="book-spine-author">{author}</span>
+</a>

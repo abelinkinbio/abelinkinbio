@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookCarousel from '../../../components/BookCarousel.astro';
+import { getCollection, render } from 'astro:content';
+import { bookPalette, bookSlug, READING_POST_PATH } from '../../../lib/bookStyle';
+
+export async function getStaticPaths() {
+  const books = await getCollection('library', ({ data }) => !data.draft);
+  return books.map((book) => ({
+    params: { slug: bookSlug(book.id) },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+const palette = bookPalette(book.data.title);
+const hasBody = Boolean(book.body && book.body.trim());
+const description = `${book.data.title} by ${book.data.author}`;
+---
+
+<BaseLayout
+  title={book.data.title}
+  description={description}
+  image={book.data.cover}
+  type="article"
+  activeNav="blog"
+>
+  <style is:global>
+    @import '../../../styles/library.css';
+  </style>
+
+  <article>
+    <div class="book-hero">
+      {book.data.cover ? (
+        <img class="book-cover-lg" src={book.data.cover} alt={`Cover of ${book.data.title}`} style="padding:0;object-fit:cover;" />
+      ) : (
+        <div
+          class="book-cover-lg"
+          style={`--cover-bg:${palette.bg};--cover-fg:${palette.fg};--cover-accent:${palette.accent}`}
+        >
+          <span class="poster-cover-title">{book.data.title}</span>
+          <span class="poster-cover-author">{book.data.author}</span>
+        </div>
+      )}
+      <div>
+        <h1 class="post-title">{book.data.title}</h1>
+        <p style="color: var(--color-muted); font-size: 0.9rem; margin-bottom: var(--space-sm);">
+          {book.data.author}
+        </p>
+        <div class="post-tags" style="margin-bottom: var(--space-md);">
+          <span class="tag">{book.data.status}</span>
+          {book.data.source === 'what-im-reading' && (
+            <span class="tag tag-blue">from What I'm Reading</span>
+          )}
+          {book.data.tags.map((tag: string) => (
+            <span class="tag tag-purple">{tag}</span>
+          ))}
+        </div>
+        {book.data.finished && (
+          <p class="card-meta">Finished {book.data.finished.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        )}
+        {book.data.status === 'reading' && !hasBody && (
+          <p class="card-meta">Currently reading. No notes, quotes, or dates added yet.</p>
+        )}
+        {book.data.source === 'what-im-reading' && book.data.status !== 'reading' && !book.data.finished && !hasBody && (
+          <p class="card-meta">Listed in January 2025. No notes, quotes, or dates added yet.</p>
+        )}
+      </div>
+    </div>
+
+    <BookCarousel title={book.data.title} slides={book.data.slides} />
+
+    {hasBody ? (
+      <div class="post-content section">
+        <Content />
+      </div>
+    ) : (
+      <section class="section panel">
+        <span class="panel-label">notes & quotes</span>
+        <p style="color: var(--color-muted); margin-bottom: 0; font-size: 0.8rem;">
+          Notes and quotes will show up here when they're added. Empty on purpose — this page isn't filled with placeholder thoughts.
+        </p>
+      </section>
+    )}
+
+    <div style="margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border);">
+      <a href={READING_POST_PATH} class="btn" style="font-size: 0.65rem;">← What I'm Reading</a>
+    </div>
+  </article>
+</BaseLayout>
