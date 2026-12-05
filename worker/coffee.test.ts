@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  COFFEE_EXPLAINER_HREF,
   coerceDay,
   heatmapYear,
   renderHeatmap,
@@ -122,6 +123,10 @@ test('status copy covers the quiet empty and aged states', () => {
   assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 3 * 3_600_000 }, NOW).text, 'not yet · 3h ago');
   assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 2 * 86_400_000 }, NOW).text, 'not yet · 2d ago');
   assert.equal(coerceDay({ d: '2026-02-31', n: 1 }), null);
+});
+
+test('the status links at the explainer', () => {
+  assert.equal(COFFEE_EXPLAINER_HREF, '/blog/is-abe-caffeinated');
 });
 
 test('an empty year still draws every day', () => {

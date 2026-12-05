@@ -1,8 +1,7 @@
 ---
-// Yearly coffee log for the homepage. Replaces the Bad Ideas section.
-// Draws an empty year immediately; live days replace it when the read
-// endpoint has them. No standalone /coffee page.
-import { COFFEE_EXPLAINER_HREF, heatmapYear, renderHeatmap } from '../lib/coffee-log';
+// Yearly coffee log. Draws an empty year immediately; live days replace
+// it when the read endpoint has them. Sits at the top of the explainer.
+import { heatmapYear, renderHeatmap } from '../lib/coffee-log';
 
 const year = heatmapYear(null);
 const view = renderHeatmap(year, []);
@@ -15,10 +14,7 @@ const view = renderHeatmap(year, []);
   </div>
   <div class="panel">
     <span class="panel-label">coffee log</span>
-    <p class="coffee-lead">
-      Every coffee from my grinder this year.
-      <a href={COFFEE_EXPLAINER_HREF}>How this works →</a>
-    </p>
+    <p class="coffee-lead">Every coffee from my grinder this year.</p>
     <div class="coffee-heat" id="coffee-heat" role="img" aria-label={view.label} set:html={view.svg}></div>
     <div class="coffee-legend" id="coffee-legend" set:html={view.legend}></div>
     <div class="coffee-stats">

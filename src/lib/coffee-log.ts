@@ -1,9 +1,9 @@
-// Shared coffee-log shapes for the header status, the homepage heatmap,
+// Shared coffee-log shapes for the header status, the explainer heatmap,
 // and the public read routes. Live numbers come from the coffee Worker.
 // Until that Worker exists, callers use the empty values.
 
-/** Homepage log until an explainer post exists. */
-export const COFFEE_EXPLAINER_HREF = '/#coffees';
+/** Field Note that explains the dot. */
+export const COFFEE_EXPLAINER_HREF = '/blog/is-abe-caffeinated';
 
 export const COFFEE_LEVELS = ['#EDE8DF', '#c7dcf7', '#8dbaf2', '#5a9bef', '#3B82F6'] as const;
 export const COFFEE_CELL = 11;
