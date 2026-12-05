@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Globe from '../components/Globe.astro';
 import Mascot from '../components/Mascot.astro';
 import { getCollection } from 'astro:content';
+import { sortBlogPosts } from '../lib/posts';
 
 // Get pinned playground projects (max 2)
 const allProjects = await getCollection('playground', ({ data }) => !data.draft);
@@ -11,11 +12,9 @@ const pinnedProjects = allProjects
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title))
   .slice(0, 2);
 
-// Get recent blog posts (max 4)
+// Field Notes preview (max 4). Ordered posts lead; see sortBlogPosts.
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const recentPosts = allPosts
-  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title))
-  .slice(0, 4);
+const recentPosts = sortBlogPosts(allPosts).slice(0, 4);
 
 // Status tag color
 const statusColors: Record<string, string> = {

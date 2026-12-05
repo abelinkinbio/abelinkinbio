@@ -1,4 +1,5 @@
 ---
+order: 1
 title: My First Coffee Setup ☕
 description: Opening a café in my kitchen
 tags:
