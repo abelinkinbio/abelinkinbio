@@ -40,16 +40,6 @@ writeFileSync(join(cacheDir, 'livedin-catalog.json'), JSON.stringify(catalog));
     <span class="ask-kicker">ask</span>
     <div class="ask-result" hidden aria-live="polite"></div>
     <button class="ask-sample" type="button" data-sample>it's midnight and i want a quick bite on my way home to principe real</button>
-    <div class="ask-suggestions">
-      <!-- Later this opens the gen-UI Portugal weekend planner at /livedin/plan. -->
-      <article class="card ask-card ask-soon">
-        <div class="ask-card-top">
-          <p class="card-title">Have a day</p>
-          <span class="tag tag-blue">Coming soon</span>
-        </div>
-        <p class="card-description ask-desc">Plan a weekend</p>
-      </article>
-    </div>
     <div class="ask-row">
       <div class="ask-field">
         <span class="terminal-prompt" aria-hidden="true">&gt;</span>
@@ -313,23 +303,6 @@ writeFileSync(join(cacheDir, 'livedin-catalog.json'), JSON.stringify(catalog));
   .ask-sample:focus-visible {
     color: var(--color-text);
     text-decoration: underline;
-  }
-
-  .ask-suggestions {
-    margin: 0 0 var(--space-sm);
-  }
-
-  .ask-soon {
-    cursor: default;
-  }
-
-  .ask-soon:hover {
-    border-color: var(--color-border);
-  }
-
-  .ask-soon .card-title {
-    margin-bottom: 0;
-    color: var(--color-text);
   }
 
   .ask-bar button:disabled {

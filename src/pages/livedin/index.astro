@@ -162,6 +162,14 @@ for (const city of cities) {
         <section class="panel">
           <span class="panel-label">spots</span>
           <div class="grid-2">
+            {/* Pinned ahead of the date-sorted reviews. Not a review-card, so category filters cannot hide it, and it has no map pin. Later this opens the gen-UI Portugal weekend planner at /livedin/plan. */}
+            <article class="card spot-pinned">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="card-title">Have a day</span>
+                <span class="tag tag-blue">Coming soon</span>
+              </div>
+              <p class="card-description" style="margin-top: var(--space-xs); margin-bottom: 0;">Plan a weekend</p>
+            </article>
             {reviews.map((review: any) => {
               const place = placeLinks(review.data, city.id);
               return (
@@ -414,6 +422,8 @@ for (const city of cities) {
 
   .review-card { transition: opacity var(--transition-fast); }
   .review-card.hidden { display: none; }
+  .spot-pinned { cursor: default; }
+  .spot-pinned .card-title { margin-bottom: 0; }
 </style>
 
 <!-- ─── Leaflet Blueprint Overrides (global) ──────────────── -->
