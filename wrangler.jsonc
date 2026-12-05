@@ -51,6 +51,10 @@
     }
   ],
 
+  "vars": {
+    "COFFEE_API_URL": "https://is-abe-caffeinated.abraham-carryl.workers.dev"
+  },
+
   "observability": {
     "enabled": true,
     "logs": {
