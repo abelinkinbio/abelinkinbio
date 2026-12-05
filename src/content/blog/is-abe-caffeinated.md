@@ -7,7 +7,7 @@ tags:
   - coffee
 ---
 
-Green means I ground a regular coffee in the last two hours. Grey means I didn't. Decaf still lands in the log above. It just doesn't turn the dot green.
+Green means I ground a regular coffee in the last two hours. Otherwise it says not caffeinated. Decaf still lands in the log above. It just doesn't turn the dot green.
 
 The grinder is a Mahlkönig E64 WS on the Wi-Fi at home. A small bridge on that same network watches it. When I grind, the bridge sends the event out to a Cloudflare Worker. It only dials out, and it authenticates with an Access service token.
 

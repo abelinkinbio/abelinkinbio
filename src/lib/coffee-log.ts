@@ -107,15 +107,15 @@ export function coerceHeatmap(input: unknown, year: number): CoffeeHeatmap | nul
 
 export function statusView(input: unknown, now: number): { state: 'yes' | 'no'; text: string } {
   const status = coerceStatus(input, now);
-  if (!status) return { state: 'no', text: 'not yet' };
+  if (!status) return { state: 'no', text: 'not caffeinated' };
   if (status.expiresAt !== null && now < status.expiresAt) {
     const mins = Math.max(1, Math.ceil((status.expiresAt - now) / 60_000));
     return { state: 'yes', text: `caffeinated · ${mins}m left` };
   }
   if (status.lastCoffeeAt !== null && status.lastCoffeeAt <= now) {
-    return { state: 'no', text: `not yet · ${ago(now - status.lastCoffeeAt)}` };
+    return { state: 'no', text: `not caffeinated · ${ago(now - status.lastCoffeeAt)}` };
   }
-  return { state: 'no', text: 'not yet' };
+  return { state: 'no', text: 'not caffeinated' };
 }
 
 export function coffeeLevel(count: number): number {

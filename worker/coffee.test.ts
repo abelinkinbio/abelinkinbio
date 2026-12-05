@@ -18,7 +18,7 @@ function get(pathname: string, env: { COFFEE_API_URL?: string } = {}, fetchImpl?
   }) });
 }
 
-test('status without an upstream is not yet', async () => {
+test('status without an upstream is not caffeinated', async () => {
   const response = await get('/api/coffee/status');
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'public, max-age=30');
@@ -118,10 +118,10 @@ test('heatmap days are filtered and the grid counts a streak', async () => {
 });
 
 test('status copy covers the quiet empty and aged states', () => {
-  assert.equal(statusView(null, NOW).text, 'not yet');
+  assert.equal(statusView(null, NOW).text, 'not caffeinated');
   assert.equal(statusView({ expiresAt: null, lastCoffeeAt: null }, NOW).state, 'no');
-  assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 3 * 3_600_000 }, NOW).text, 'not yet · 3h ago');
-  assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 2 * 86_400_000 }, NOW).text, 'not yet · 2d ago');
+  assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 3 * 3_600_000 }, NOW).text, 'not caffeinated · 3h ago');
+  assert.equal(statusView({ expiresAt: NOW - 1000, lastCoffeeAt: NOW - 2 * 86_400_000 }, NOW).text, 'not caffeinated · 2d ago');
   assert.equal(coerceDay({ d: '2026-02-31', n: 1 }), null);
 });
 
