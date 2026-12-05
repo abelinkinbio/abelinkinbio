@@ -1,4 +1,5 @@
 ---
+order: 3
 title: "Is Abe caffeinated?"
 description: "How a grinder in my kitchen tells the internet whether I've had coffee."
 date: 2026-12-05

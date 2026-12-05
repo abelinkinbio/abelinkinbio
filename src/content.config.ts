@@ -14,6 +14,9 @@ const blog = defineCollection({
     // Pages without one use public/og.png.
     image: z.string().optional(),
     draft: z.boolean().default(false),
+    // Optional. Lower numbers appear first on the home Field Notes
+    // list and /blog. Posts without order fall back to newest-date.
+    order: z.number().int().positive().optional(),
   }),
 });
 

@@ -1,13 +1,14 @@
 ---
 // ─────────────────────────────────────────────────────────────
-// Blog listing — all long-form posts, sorted newest first
+// Blog listing — all long-form posts. Ordered posts first, then newest.
 // ─────────────────────────────────────────────────────────────
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { sortBlogPosts } from '../../lib/posts';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
-const sorted = posts.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title));
+const sorted = sortBlogPosts(posts);
 ---
 
 <BaseLayout title="Field Notes" activeNav="blog">
