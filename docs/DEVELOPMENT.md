@@ -1,6 +1,8 @@
 # Development
 
-Static Astro site (`output: "static"` in `astro.config.mjs`). `npm run deploy` runs `astro build && wrangler deploy`. Cloudflare Workers serves `./dist` as assets (`wrangler.jsonc`, Worker name `abelinkinbio`, `not_found_handling: "404-page"`). `worker/index.ts` handles `POST /api/livedin/recommend` only (`assets.run_worker_first` is `/api/*`). `astro build` writes `.cache/livedin-catalog.json` from the lived-in collection; the worker bundles that file, so build before `wrangler dev` or `wrangler deploy`. `askModel` sends that Workers AI call through AI Gateway `livedin` (create that gateway first; only id `default` is auto-created), including on the `previews` AI binding.
+Static Astro site (`output: "static"` in `astro.config.mjs`). `npm run deploy` runs `astro build && wrangler deploy`. Cloudflare Workers serves `./dist` as assets (`wrangler.jsonc`, Worker name `abelinkinbio`, `not_found_handling: "404-page"`). `worker/index.ts` handles `POST /api/livedin/recommend` plus public coffee reads `GET /api/coffee/status` and `GET /api/coffee/heatmap` (`assets.run_worker_first` is `/api/*`). `astro build` writes `.cache/livedin-catalog.json` from the lived-in collection; the worker bundles that file, so build before `wrangler dev` or `wrangler deploy`. `askModel` sends that Workers AI call through AI Gateway `livedin` (create that gateway first; only id `default` is auto-created), including on the `previews` AI binding.
+
+Coffee reads stay empty until the separate coffee Worker exists. With `COFFEE_API_URL` unset, `/api/coffee/status` is `{ caffeinated: false, expiresAt: null, lastCoffeeAt: null }` and `/api/coffee/heatmap` is `{ year, days: [] }`. Set `COFFEE_API_URL` to that Worker's public origin (no path, no credentials) to proxy those two GETs. It is not a service binding. Add a binding only after that Worker is deployed; a binding to a missing service fails publish.
 
 `src/styles/blueprint.css` is the only theme (cream paper, blue grid, black accents). No dark mode.
 
@@ -12,7 +14,7 @@ npm run dev       # astro dev
 npm run build     # astro build
 npm run preview   # astro preview
 npm run deploy    # astro build && wrangler deploy
-npm test          # lived-in recommend filtering
+npm test          # lived-in recommend filtering and coffee reads
 npm run build && npx wrangler dev --local   # no login; ask bar uses the fallback pick
 npm run build && npx wrangler dev          # after wrangler login, calls Workers AI
 ```
@@ -30,9 +32,11 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `/blog/[slug]` | `src/pages/blog/[slug].astro` |
 | `/livedin` | `src/pages/livedin/index.astro` |
 | `POST /api/livedin/recommend` | `worker/index.ts` |
+| `GET /api/coffee/status` | `worker/coffee.ts` |
+| `GET /api/coffee/heatmap` | `worker/coffee.ts` |
 | `/404` | `src/pages/404.astro` |
 
-`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/BadIdeas.astro`. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
+`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/CoffeeHeatmap.astro` (the coffee log replaces the Bad Ideas section). `src/components/CoffeeStatus.astro` sits under the `@abelinkinbio` handle on every page. The status and the log's "How this works" link both go to `/#coffees` until an explainer post exists. `src/components/BadIdeas.astro` is not mounted. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 

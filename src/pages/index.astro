@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Globe from '../components/Globe.astro';
-import BadIdeas from '../components/BadIdeas.astro';
+import CoffeeHeatmap from '../components/CoffeeHeatmap.astro';
 import { getCollection } from 'astro:content';
 
 // Get pinned playground projects (max 2)
@@ -103,13 +103,7 @@ const statusColors: Record<string, string> = {
     </div>
   </section>
 
-  <!-- ═══ BAD IDEAS — physics collapse ════════════════════════ -->
-  <section class="section">
-    <div class="section-header">
-      <h2>Bad Ideas</h2>
-      <span class="annotation">projects that didn't make it</span>
-    </div>
-    <BadIdeas />
-  </section>
+  <!-- ═══ COFFEES — yearly heatmap (replaces Bad Ideas for now) ═══ -->
+  <CoffeeHeatmap />
 
 </BaseLayout>

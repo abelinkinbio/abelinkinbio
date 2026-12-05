@@ -1,0 +1,111 @@
+---
+// Yearly coffee log for the homepage. Replaces the Bad Ideas section.
+// Draws an empty year immediately; live days replace it when the read
+// endpoint has them. No standalone /coffee page.
+import { COFFEE_EXPLAINER_HREF, heatmapYear, renderHeatmap } from '../lib/coffee-log';
+
+const year = heatmapYear(null);
+const view = renderHeatmap(year, []);
+---
+
+<section class="section" id="coffees" data-year={year}>
+  <div class="section-header">
+    <h2>Coffees</h2>
+    <span class="annotation">{year} · one square per day</span>
+  </div>
+  <div class="panel">
+    <span class="panel-label">coffee log</span>
+    <p class="coffee-lead">
+      Every coffee from my grinder this year.
+      <a href={COFFEE_EXPLAINER_HREF}>How this works →</a>
+    </p>
+    <div class="coffee-heat" id="coffee-heat" role="img" aria-label={view.label} set:html={view.svg}></div>
+    <div class="coffee-legend" id="coffee-legend" set:html={view.legend}></div>
+    <div class="coffee-stats">
+      <div>
+        <div class="coffee-stat" id="coffee-total">{view.total}</div>
+        <span class="stat-label">coffees</span>
+      </div>
+      <div>
+        <div class="coffee-stat" id="coffee-streak">{view.streak}</div>
+        <span class="stat-label">longest streak</span>
+      </div>
+      <div>
+        <div class="coffee-stat" id="coffee-best">{view.best}</div>
+        <span class="stat-label">best day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .coffee-lead {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    margin-bottom: var(--space-md);
+  }
+  .coffee-heat {
+    overflow-x: auto;
+  }
+  .coffee-heat :global(svg) {
+    display: block;
+  }
+  .coffee-legend {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-top: var(--space-sm);
+    font-size: 0.65rem;
+    color: var(--color-muted);
+  }
+  :global(.coffee-swatch) {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .coffee-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  .coffee-stat {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+  }
+</style>
+
+<script>
+  import { coerceHeatmap, renderHeatmap } from '../lib/coffee-log';
+
+  const section = document.getElementById('coffees');
+  const year = Number(section?.dataset.year);
+
+  function apply(days: { d: string; n: number }[]) {
+    const view = renderHeatmap(year, days);
+    const heat = document.getElementById('coffee-heat');
+    const total = document.getElementById('coffee-total');
+    const streak = document.getElementById('coffee-streak');
+    const best = document.getElementById('coffee-best');
+    if (heat) {
+      heat.innerHTML = view.svg;
+      heat.setAttribute('aria-label', view.label);
+    }
+    const legend = document.getElementById('coffee-legend');
+    if (legend) legend.innerHTML = view.legend;
+    if (total) total.textContent = String(view.total);
+    if (streak) streak.textContent = String(view.streak);
+    if (best) best.textContent = view.best;
+  }
+
+  fetch(`/api/coffee/heatmap?year=${year}`)
+    .then((response) => (response.ok ? response.json() : null))
+    .then((payload) => {
+      const heatmap = coerceHeatmap(payload, year);
+      apply(heatmap?.days ?? []);
+    })
+    .catch(() => apply([]));
+</script>
