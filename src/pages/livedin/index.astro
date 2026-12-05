@@ -162,6 +162,31 @@ for (const city of cities) {
         <section class="panel">
           <span class="panel-label">spots</span>
           <div class="grid-2">
+            {/* Lisbon only, and not a review-card, so filters and the date sort leave it first. No map pin. */}
+            {city.id === 'lisbon' && (
+              <article
+                class="card spot-pinned"
+                id="have-a-day-card"
+                role="button"
+                tabindex="0"
+                aria-haspopup="dialog"
+                aria-controls="have-a-day-dialog"
+                aria-expanded="false"
+              >
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                  <span class="card-title">🚧 Have a day</span>
+                  <span style="display: flex; align-items: center; gap: 6px;">
+                    <span class="pin-icon" title="Pinned">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                      </svg>
+                    </span>
+                    <span class="tag tag-blue">Coming soon</span>
+                  </span>
+                </div>
+                <p class="card-description" style="margin-top: var(--space-xs); margin-bottom: 0;">Plan a weekend</p>
+              </article>
+            )}
             {reviews.map((review: any) => {
               const place = placeLinks(review.data, city.id);
               return (
@@ -192,6 +217,18 @@ for (const city of cities) {
       </div>
     );
   })}
+
+  <dialog class="planner-dialog" id="have-a-day-dialog" aria-labelledby="have-a-day-title">
+    <div class="planner-dialog-inner">
+      <div class="planner-dialog-head">
+        <h2 id="have-a-day-title">🚧 Have a day</h2>
+        <button class="btn" type="button" data-close>close</button>
+      </div>
+      <p>Coming soon. A weekend in Portugal will get planned here.</p>
+      <!-- Future mount point for the gen-UI Portugal weekend planner. -->
+      <div id="genui-planner-root"></div>
+    </div>
+  </dialog>
 
 <!-- Leaflet JS -->
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -414,7 +451,148 @@ for (const city of cities) {
 
   .review-card { transition: opacity var(--transition-fast); }
   .review-card.hidden { display: none; }
+
+  .spot-pinned {
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+  }
+  .spot-pinned .card-title { margin-bottom: 0; }
+  .spot-pinned:focus-visible,
+  .planner-dialog .btn:focus-visible {
+    outline: 1px solid var(--color-interactive);
+    outline-offset: 3px;
+  }
+
+  .planner-dialog {
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: 0;
+    margin: auto;
+    width: min(36rem, calc(100% - var(--space-lg)));
+    max-height: calc(100vh - var(--space-lg));
+    max-height: calc(100dvh - var(--space-lg));
+    overflow: auto;
+    box-shadow: none;
+  }
+  .planner-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-text) 40%, transparent);
+  }
+  .planner-dialog-inner {
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  }
+  .planner-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+  .planner-dialog-head h2 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+  .planner-dialog p {
+    margin-bottom: var(--space-md);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+  .planner-dialog .btn { flex-shrink: 0; }
 </style>
+
+<script is:inline>
+  (function () {
+    var card = document.getElementById('have-a-day-card');
+    var dialog = document.getElementById('have-a-day-dialog');
+    if (!card || !dialog || card.dataset.ready) return;
+    card.dataset.ready = '1';
+    var closeBtn = dialog.querySelector('[data-close]');
+    var locked = null;
+
+    function focusable() {
+      var nodes = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var out = [];
+      for (var i = 0; i < nodes.length; i++) {
+        if (!nodes[i].disabled) out.push(nodes[i]);
+      }
+      return out;
+    }
+
+    function lockScroll(lock) {
+      if (lock) {
+        locked = {
+          body: document.body.style.overflow,
+          root: document.documentElement.style.overflow
+        };
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+      } else if (locked) {
+        document.body.style.overflow = locked.body;
+        document.documentElement.style.overflow = locked.root;
+        locked = null;
+      }
+    }
+
+    function open() {
+      if (dialog.open) return;
+      dialog.showModal();
+      lockScroll(true);
+      card.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (!dialog.open) return;
+      dialog.close();
+    }
+
+    dialog.addEventListener('close', function () {
+      lockScroll(false);
+      card.setAttribute('aria-expanded', 'false');
+      card.focus();
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) close();
+    });
+
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var items = focusable();
+      if (!items.length) {
+        event.preventDefault();
+        return;
+      }
+      var first = items[0];
+      var last = items[items.length - 1];
+      var active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || active === dialog) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      open();
+    });
+    closeBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      close();
+    });
+  })();
+</script>
 
 <!-- ─── Leaflet Blueprint Overrides (global) ──────────────── -->
 <style is:global>
