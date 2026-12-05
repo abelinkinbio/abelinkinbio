@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Globe from '../components/Globe.astro';
+import Mascot from '../components/Mascot.astro';
 import { getCollection } from 'astro:content';
 
 // Get pinned playground projects (max 2)
@@ -101,5 +102,7 @@ const statusColors: Record<string, string> = {
 
     </div>
   </section>
+
+  <Mascot />
 
 </BaseLayout>
