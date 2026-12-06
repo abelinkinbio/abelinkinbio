@@ -9,17 +9,9 @@ import {
 
 const MAX_BODY = 65_536;
 
-type CoffeeEnv = { COFFEE_API_URL?: string };
-
-// Same-origin reads for the header status and the homepage heatmap.
-// Set COFFEE_API_URL to the coffee Worker's public origin (no path) to
-// proxy live JSON. Leave it unset until that Worker exists: these routes
-// answer with an empty status and a zero heatmap, and the site still builds.
-// A service binding can replace this fetch once the Worker is deployed.
-// Do not add the binding before then — a binding to a missing service fails publish.
 export async function readCoffee(
   request: Request,
-  env: CoffeeEnv,
+  env: Partial<Pick<Env, 'COFFEE_API_URL'>>,
   url: URL,
   deps: { now?: number; fetch?: typeof fetch } = {},
 ): Promise<Response> {
@@ -37,7 +29,7 @@ export async function readCoffee(
 }
 
 async function fetchUpstream(
-  env: CoffeeEnv,
+  env: Partial<Pick<Env, 'COFFEE_API_URL'>>,
   url: URL,
   fetchImpl: typeof fetch,
   now: number,
