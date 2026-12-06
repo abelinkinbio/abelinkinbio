@@ -63,7 +63,7 @@ const playground = defineCollection({
 
 // ─── Library: Books Abe has read ────────────────────────────
 // Seeded from the "What I'm Reading" Field Note. Notes, quotes,
-// ratings, and visual-summary slides are optional and omitted
+// and visual-summary slides are optional and omitted
 // until Abe adds them. Do not invent those fields.
 const library = defineCollection({
   type: 'content',
@@ -73,15 +73,11 @@ const library = defineCollection({
     status: z.enum(['read', 'reading']).default('read'),
     // Provenance. "what-im-reading" = listed in the Jan 2025 post.
     source: z.string().optional(),
-    rating: z.number().min(1).max(5).optional(),
-    started: z.coerce.date().optional(),
     finished: z.coerce.date().optional(),
-    isbn: z.string().optional(),
     cover: z.string().optional(),
     // Site paths or later R2 URLs for a BookNote-style carousel.
     slides: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
