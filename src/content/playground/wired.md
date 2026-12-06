@@ -1,6 +1,6 @@
 ---
 title: "wired"
-description: "Probing a hidden port on espresso grinder"
+description: "Probing a hidden port on an espresso grinder"
 date: 2026-12-05
 status: "built"
 url: "https://abelinkinbio.com/blog/is-abe-caffeinated"

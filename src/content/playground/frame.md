@@ -1,6 +1,6 @@
 ---
 title: "frame"
-description: "Generative from an iOS shortcut"
+description: "Generative art from an iOS shortcut"
 date: 2026-12-06
 status: "building"
 url: "https://github.com/abelinkinbio/frame"
