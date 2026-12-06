@@ -7,12 +7,15 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
-    "test": "node --experimental-strip-types --test worker/recommend.test.ts worker/coffee.test.ts"
+    "test": "node --experimental-strip-types --test worker/recommend.test.ts worker/coffee.test.ts",
+    "cf-typegen": "wrangler types --include-runtime=false --strict-vars=false worker/worker-configuration.d.ts"
   },
   "dependencies": {
     "astro": "^5.0.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^22.20.7",
     "wrangler": "^4.162.0"
   }
 }
