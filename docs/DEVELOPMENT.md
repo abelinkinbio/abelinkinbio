@@ -4,6 +4,8 @@ Static Astro site (`output: "static"` in `astro.config.mjs`). `npm run deploy` r
 
 Coffee reads stay empty until the separate coffee Worker exists. With `COFFEE_API_URL` unset, `/api/coffee/status` is `{ caffeinated: false, expiresAt: null, lastCoffeeAt: null }` and `/api/coffee/heatmap` is `{ year, days: [] }`. Set `COFFEE_API_URL` to that Worker's public origin (no path, no credentials) to proxy those two GETs. It is not a service binding. Add a binding only after that Worker is deployed; a binding to a missing service fails publish.
 
+The coffee Worker is behind Cloudflare Access (service auth). `worker/coffee.ts` sends `CF-Access-Client-Id` and `CF-Access-Client-Secret` from the Worker secrets `COFFEE_ACCESS_CLIENT_ID` and `COFFEE_ACCESS_CLIENT_SECRET` (set with `wrangler secret put`, never in `vars`). Browsers only call the same-origin `/api/coffee/*` routes, so the token never reaches the page. If either secret is missing no header is sent; once Access is enforced the routes then answer the empty status. Preview builds do not inherit these secrets.
+
 `src/styles/blueprint.css` is the only theme (cream paper, blue grid, black accents). No dark mode.
 
 ## Commands
