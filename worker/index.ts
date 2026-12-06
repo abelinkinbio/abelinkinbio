@@ -1,5 +1,5 @@
 import catalogFile from '../.cache/livedin-catalog.json' with { type: 'json' };
-import { readCoffee } from './coffee.ts';
+import { readCoffee, type CoffeeEnv } from './coffee.ts';
 import {
   SYSTEM_PROMPT,
   loadCatalog,
@@ -22,7 +22,7 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/coffee/status' || url.pathname === '/api/coffee/heatmap') {
-      return readCoffee(request, env as Env & { COFFEE_API_URL?: string }, url);
+      return readCoffee(request, env as Env & CoffeeEnv, url);
     }
     if (url.pathname !== '/api/livedin/recommend') {
       return new Response('not found', { status: 404 });

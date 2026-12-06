@@ -7,7 +7,7 @@ import {
   renderHeatmap,
   statusView,
 } from '../src/lib/coffee-log.ts';
-import { readCoffee } from './coffee.ts';
+import { accessHeaders, readCoffee } from './coffee.ts';
 
 const NOW = Date.UTC(2026, 5, 15, 12, 0, 0);
 
@@ -137,4 +137,38 @@ test('an empty year still draws every day', () => {
   assert.equal((view.svg.match(/<rect /g) || []).length, 366);
   assert.match(view.legend, /less/);
   assert.match(view.legend, /more/);
+});
+
+test('upstream fetch carries the Access service token when both secrets are set', async () => {
+  let seen: Headers | undefined;
+  const env = {
+    COFFEE_API_URL: 'https://coffee.example.workers.dev',
+    COFFEE_ACCESS_CLIENT_ID: 'id.access',
+    COFFEE_ACCESS_CLIENT_SECRET: 'shh',
+  };
+  const response = await get('/api/coffee/status', env, async (_input, init) => {
+    seen = new Headers(init?.headers);
+    return Response.json({ caffeinated: true, expiresAt: NOW + 1, lastCoffeeAt: NOW - 1 });
+  });
+  assert.equal(seen?.get('cf-access-client-id'), 'id.access');
+  assert.equal(seen?.get('cf-access-client-secret'), 'shh');
+  assert.equal(((await response.json()) as { caffeinated: boolean }).caffeinated, true);
+});
+
+test('no Access headers when the token is missing or half set', async () => {
+  assert.deepEqual(accessHeaders({}), {});
+  assert.deepEqual(accessHeaders({ COFFEE_ACCESS_CLIENT_ID: 'id.access' }), {});
+  assert.deepEqual(accessHeaders({ COFFEE_ACCESS_CLIENT_SECRET: 'shh' }), {});
+  let seen: Headers | undefined;
+  await get('/api/coffee/status', { COFFEE_API_URL: 'https://coffee.example.workers.dev' }, async (_i, init) => {
+    seen = new Headers(init?.headers);
+    return Response.json({});
+  });
+  assert.equal(seen?.has('cf-access-client-id'), false);
+});
+
+test('an Access block (403) falls back to the empty status', async () => {
+  const response = await get('/api/coffee/status', { COFFEE_API_URL: 'https://coffee.example.workers.dev' },
+    async () => new Response('forbidden', { status: 403 }));
+  assert.deepEqual(await response.json(), { caffeinated: false, expiresAt: null, lastCoffeeAt: null });
 });

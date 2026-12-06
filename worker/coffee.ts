@@ -9,7 +9,22 @@ import {
 
 const MAX_BODY = 65_536;
 
-type CoffeeEnv = { COFFEE_API_URL?: string };
+export type CoffeeEnv = {
+  COFFEE_API_URL?: string;
+  /** Access service token for the coffee Worker. Worker secrets, never vars. */
+  COFFEE_ACCESS_CLIENT_ID?: string;
+  COFFEE_ACCESS_CLIENT_SECRET?: string;
+};
+
+// The coffee Worker sits behind Cloudflare Access (service auth). This route is
+// the only caller: browsers hit /api/coffee/* on this origin, and the token
+// stays server-side. Both secrets must be set or neither header is sent.
+export function accessHeaders(env: CoffeeEnv): Record<string, string> {
+  const id = env.COFFEE_ACCESS_CLIENT_ID?.trim();
+  const secret = env.COFFEE_ACCESS_CLIENT_SECRET?.trim();
+  if (!id || !secret) return {};
+  return { 'CF-Access-Client-Id': id, 'CF-Access-Client-Secret': secret };
+}
 
 // Same-origin reads for the header status and the homepage heatmap.
 // Set COFFEE_API_URL to the coffee Worker's public origin (no path) to
@@ -60,7 +75,7 @@ async function fetchUpstream(
   try {
     const response = await fetchImpl(resolved.href, {
       method: 'GET',
-      headers: { accept: 'application/json' },
+      headers: { accept: 'application/json', ...accessHeaders(env) },
       redirect: 'manual',
       signal: AbortSignal.timeout(4_000),
     });
