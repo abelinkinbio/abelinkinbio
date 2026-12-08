@@ -2,7 +2,8 @@
 // Unlisted share page. Not linked from the nav or /livedin.
 // price_eur stays null in the JSON when a venue does not publish
 // a price. €30 and €28 below are the third-party figures from the
-// notes, shown only as estimates.
+// notes. Display names drop a trailing Santos suffix; the stored
+// name strings are unchanged.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -22,6 +23,10 @@ function appleMapsSearchUrl(query: string): string {
 
 type Line = { text: string; kind: 'price' | 'meta' };
 
+function displayName(name: string): string {
+  return name.replace(/ \(Santos studio\)$/, '').replace(/ \(Santos\)$/, '');
+}
+
 function santosUnconfirmed(name: string, notes: string): boolean {
   return /santos/i.test(name) && /not confirmed/i.test(notes);
 }
@@ -30,30 +35,26 @@ function linesFor(
   id: string,
   data: { name: string; notes: string; class: { price_eur: number | null } },
 ): Line[] {
-  const lines: Line[] = [];
+  // The estimate label, and the line that followed it, are not shown.
+  // Academia's following line was the unconfirmed-branch note.
+  // Hot Cold's following line was the official pack prices.
   if (id === 'lisbon/academia-life-club') {
-    lines.push(
-      { text: 'about €30 day pass', kind: 'price' },
-      { text: 'Estimated from a third-party listing.', kind: 'meta' },
-    );
-  } else if (id === 'lisbon/hot-cold-club') {
-    lines.push(
-      { text: 'about €28 per session', kind: 'price' },
-      { text: 'Estimated from a third-party listing.', kind: 'meta' },
-      { text: 'Official 5-pack €95 · 10-pack €170.', kind: 'meta' },
-    );
-  } else if (data.class.price_eur != null) {
-    lines.push(
+    return [{ text: 'about €30 day pass', kind: 'price' }];
+  }
+  if (id === 'lisbon/hot-cold-club') {
+    return [{ text: 'about €28 per session', kind: 'price' }];
+  }
+  if (data.class.price_eur != null) {
+    const lines: Line[] = [
       { text: `€${data.class.price_eur} single class`, kind: 'price' },
       { text: 'Official.', kind: 'meta' },
-    );
-  } else {
-    lines.push({ text: 'Price not published.', kind: 'meta' });
+    ];
+    if (santosUnconfirmed(data.name, data.notes)) {
+      lines.push({ text: 'Santos branch unconfirmed.', kind: 'meta' });
+    }
+    return lines;
   }
-  if (santosUnconfirmed(data.name, data.notes)) {
-    lines.push({ text: 'Santos branch unconfirmed.', kind: 'meta' });
-  }
-  return lines;
+  return [{ text: 'Price not published.', kind: 'meta' }];
 }
 ---
 
@@ -81,7 +82,7 @@ function linesFor(
                 href={entry.data.url}
                 target="_blank"
                 rel="noopener noreferrer"
-              >{entry.data.name}</a>
+              >{displayName(entry.data.name)}</a>
               <span class="tag" style="flex-shrink: 0;">{entry.data.category}</span>
             </div>
             {lines.map((line) => (
@@ -93,8 +94,6 @@ function linesFor(
               >{line.text}</p>
             ))}
             <p class="card-meta" style="margin-bottom: 0; margin-top: var(--space-sm);">
-              <a href={entry.data.url} target="_blank" rel="noopener noreferrer">Site</a>
-              <span aria-hidden="true"> · </span>
               <a href={google} target="_blank" rel="noopener noreferrer">Google Maps</a>
               <span aria-hidden="true"> · </span>
               <a href={apple} target="_blank" rel="noopener noreferrer">Apple Maps</a>
