@@ -11,6 +11,7 @@
     "cf-typegen": "wrangler types --include-runtime=false --strict-vars=false worker/worker-configuration.d.ts"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^5.0.0"
   },
   "devDependencies": {

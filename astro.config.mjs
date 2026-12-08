@@ -8,6 +8,8 @@
 // ─────────────────────────────────────────────────────────────
 
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { isNoindexPath } from './src/lib/seo.ts';
 
 export default defineConfig({
   // 'static' = pre-renders every page at build time into plain HTML files.
@@ -15,6 +17,19 @@ export default defineConfig({
   output: 'static',
 
   // Public origin (Astro.site). BaseLayout uses this for absolute
-  // canonical and Open Graph URLs. This does not generate a sitemap.
+  // canonical and Open Graph URLs. @astrojs/sitemap writes
+  // dist/sitemap-index.xml from the same origin.
   site: 'https://abelinkinbio.com',
+
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        if (pathname === '/404' || pathname === '/404/' || pathname === '/404.html') {
+          return false;
+        }
+        return !isNoindexPath(pathname);
+      },
+    }),
+  ],
 });

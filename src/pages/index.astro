@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonJsonLd from '../components/PersonJsonLd.astro';
 import Globe from '../components/Globe.astro';
 import Mascot from '../components/Mascot.astro';
 import { getCollection } from 'astro:content';
@@ -25,6 +26,7 @@ const statusColors: Record<string, string> = {
 ---
 
 <BaseLayout title="Home" activeNav="home">
+  <PersonJsonLd slot="head" />
 
   <!-- ═══ TERMINAL HERO ═══════════════════════════════════════ -->
   <section class="panel section">

@@ -5,6 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import CoffeeStatus from '../components/CoffeeStatus.astro';
+import { isNoindexPath } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -17,13 +18,14 @@ interface Props {
 
 const {
   title,
-  description = "Do you ever feel like a plastic bag.",
+  description = "Product at Cloudflare. Notes on tools, tech and Lisbon.",
   activeNav,
   image,
   type = "website",
 } = Astro.props;
 const year = new Date().getFullYear();
-const pageTitle = `${title} | @abelinkinbio`;
+const pageTitle = title === "Home" ? "Abe Carryl" : `${title} | Abe Carryl`;
+const noindex = isNoindexPath(Astro.url.pathname);
 
 // Absolute preview URLs come from the configured site origin.
 const site = Astro.site ?? new URL("https://abelinkinbio.com");
@@ -47,6 +49,7 @@ const imageIsDefault = imageUrl === defaultImage;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <title>{pageTitle}</title>
   <link rel="canonical" href={canonical} />
   <meta property="og:title" content={pageTitle} />

@@ -1,0 +1,24 @@
+---
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://abelinkinbio.com/#person",
+  "name": "Abe Carryl",
+  "alternateName": ["Abraham Carryl", "abelinkinbio"],
+  "givenName": "Abraham",
+  "familyName": "Carryl",
+  "jobTitle": "Senior Manager, Product Management",
+  "worksFor": { "@type": "Organization", "name": "Cloudflare", "url": "https://www.cloudflare.com/" },
+  "homeLocation": { "@type": "Place", "name": "Lisbon, Portugal" },
+  "url": "https://abelinkinbio.com/",
+  "sameAs": [
+    "https://www.linkedin.com/in/abrahamcarryl",
+    "https://x.com/mrlincolnlogs",
+    "https://blog.cloudflare.com/author/abe/",
+    "https://github.com/abelinkinbio",
+    "https://www.cloudflare.com/connect/speakers/2463607",
+    "https://events.www.cloudflare.com/Sydney2026/speaker/2373480/abe-carryl"
+  ]
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />

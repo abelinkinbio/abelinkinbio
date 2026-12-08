@@ -1,0 +1,58 @@
+{
+  "elsewhere": [
+    {
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abrahamcarryl"
+    },
+    {
+      "title": "X",
+      "url": "https://x.com/mrlincolnlogs"
+    },
+    {
+      "title": "Cloudflare blog",
+      "url": "https://blog.cloudflare.com/author/abe/"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/abelinkinbio"
+    }
+  ],
+  "talksAndPress": [
+    {
+      "title": "Connecting Cloudflare One data protection and secure AI",
+      "event": "Cloudflare Connect 2026",
+      "date": null,
+      "url": "https://www.cloudflare.com/connect/2026/session/connecting-cloudflare-one-data-protection-and-secure-ai"
+    },
+    {
+      "title": "Better visibility and control: Shining a light on shadow AI",
+      "event": "Cloudflare Connect 2026",
+      "date": null,
+      "url": "https://www.cloudflare.com/connect/2026/session/better-visibility-and-control-shining-a-light-on-shadow-ai"
+    },
+    {
+      "title": "Fast path to AI: Securely adopting models and agents",
+      "event": "Cloudflare Connect on Tour Sydney 2026",
+      "date": null,
+      "url": "https://events.www.cloudflare.com/Sydney2026/speaker/2373480/abe-carryl"
+    },
+    {
+      "title": "AI & The Future of Work",
+      "event": "Nova SBE",
+      "date": "2026-05-13",
+      "url": "https://www.linkedin.com/posts/nova-sbe-tech-club_ai-futureofwork-techclub-activity-7462842889060913152-yTrr"
+    },
+    {
+      "title": "Chicanes & Tunnels",
+      "event": "Admin By Request",
+      "date": "2024",
+      "url": "https://www.adminbyrequest.com/en/blogs/live-webinar-chicanes-and-tunnels-securing-remote-connectivity-with-cloudflare"
+    },
+    {
+      "title": "Everyone Suddenly Wants Claude's Audit Logs",
+      "event": "BankInfoSecurity",
+      "date": "2026-05-22",
+      "url": "https://www.bankinfosecurity.com/everyone-suddenly-wants-claudes-audit-logs-a-31753"
+    }
+  ]
+}
