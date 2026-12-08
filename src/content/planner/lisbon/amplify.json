@@ -1,0 +1,24 @@
+{
+  "name": "Amplify (Santos studio)",
+  "category": "wellness",
+  "subcategory": "boutique_fitness_studio",
+  "address": "Avenida 24 de Julho 60, 1200-869 Lisboa, Portugal",
+  "lat": 38.7063935,
+  "lng": -9.1565895,
+  "url": "https://lisbon.amplify.eu",
+  "day_pass": {
+    "available": false,
+    "price_eur": null,
+    "includes": "No day pass; Amplify sells class credits.",
+    "source_url": "https://intercom.help/amplify-409ed71ab9e6/pt/articles/10503408-subscricoes-vs-pacotes",
+    "checked": "2026-12-08"
+  },
+  "class": {
+    "available": true,
+    "price_eur": 22,
+    "includes": "One single class ('1 sessao', valid 30 days), any of indoor cycling, bootcamp, yoga or barre at any Lisbon studio. Studio provides workout and shower towels, toiletries, hair dryer, cycling shoes and yoga mats.",
+    "source_url": "https://intercom.help/amplify-409ed71ab9e6/pt/articles/10503408-subscricoes-vs-pacotes"
+  },
+  "hours": "Official footer: Mon-Fri 07:30-14:30 and 17:00-21:00; Sat 08:30-13:30; Sun 08:30-13:30 and 17:00-19:00. Santos studio page says Mon-Fri 07:30-21:00 (conflict).",
+  "notes": "Confident this is the Amplify boutique studio chain, but it has three studios (Santos, Marques de Pombal, Avenida); Santos chosen as default, not confirmed by Abe. Other official packs: Welcome Pack 3 sessions 39 EUR; 5 sessions 99 EUR; 10 sessions 185 EUR. First session free for Portugal residents only. Help-center price page dated 11 Sep 2026. Coordinates from Apple Maps 'Amplify Santos'."
+}

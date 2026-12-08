@@ -84,4 +84,43 @@ const library = defineCollection({
   }),
 });
 
-export const collections = { blog, livedin, playground, library };
+// ─── Planner: Have a day spots ──────────────────────────────
+// Not the lived-in collection. /livedin never queries this, so
+// these spots are not cards, map pins, or filter counts.
+// /livedin/wellness is an unlisted share page over this data.
+// Academia Life Club and Amplify are the Santos branches;
+// Abe has not confirmed that choice. price_eur stays null when
+// the venue does not publish a price.
+const dayPass = z.object({
+  available: z.boolean(),
+  price_eur: z.number().nullable(),
+  includes: z.string(),
+  source_url: z.string(),
+  checked: z.string(),
+}).strict();
+
+const dropInClass = z.object({
+  available: z.boolean().nullable(),
+  price_eur: z.number().nullable(),
+  includes: z.string().nullable(),
+  source_url: z.string().nullable(),
+}).strict();
+
+const planner = defineCollection({
+  type: 'data',
+  schema: z.object({
+    name: z.string(),
+    category: z.literal('wellness'),
+    subcategory: z.string(),
+    address: z.string(),
+    lat: z.number(),
+    lng: z.number(),
+    url: z.string(),
+    day_pass: dayPass,
+    class: dropInClass,
+    hours: z.string(),
+    notes: z.string(),
+  }).strict(),
+});
+
+export const collections = { blog, livedin, playground, library, planner };

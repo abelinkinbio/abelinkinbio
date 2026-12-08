@@ -1,0 +1,94 @@
+---
+// Unlisted share page. Not linked from the nav or /livedin.
+// price_eur stays null in the JSON when a venue does not publish
+// a price. €30 and €28 below are the third-party figures from the
+// notes. Display names drop a trailing Santos suffix; the stored
+// name strings are unchanged.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const order = ['lisbon/academia-life-club', 'lisbon/hot-cold-club', 'lisbon/amplify'];
+
+const spots = (await getCollection('planner', ({ data }) => data.category === 'wellness'))
+  .filter((entry) => entry.id.startsWith('lisbon/'))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
+function googleMapsSearchUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function appleMapsSearchUrl(query: string): string {
+  return `https://maps.apple.com/?q=${encodeURIComponent(query)}`;
+}
+
+type Line = { text: string; kind: 'price' | 'meta' };
+
+function displayName(name: string): string {
+  return name.replace(/ \(Santos studio\)$/, '').replace(/ \(Santos\)$/, '');
+}
+
+function linesFor(
+  id: string,
+  data: { class: { price_eur: number | null } },
+): Line[] {
+  // Each card is the price only. The qualifier label and the line
+  // under it stay in the JSON notes, not on the card.
+  if (id === 'lisbon/academia-life-club') {
+    return [{ text: 'about €30 day pass', kind: 'price' }];
+  }
+  if (id === 'lisbon/hot-cold-club') {
+    return [{ text: 'about €28 per session', kind: 'price' }];
+  }
+  if (data.class.price_eur != null) {
+    return [{ text: `€${data.class.price_eur} single class`, kind: 'price' }];
+  }
+  return [{ text: 'Price not published.', kind: 'meta' }];
+}
+---
+
+<BaseLayout title="Wellness" description="Lisbon day passes and drop-in classes.">
+  <meta slot="head" name="robots" content="noindex" />
+
+  <div style="margin-bottom: var(--space-lg);">
+    <h1>Wellness</h1>
+    <p class="card-description" style="margin-bottom: 0; margin-top: var(--space-xs);">Day passes and drop-in classes in Lisbon.</p>
+  </div>
+
+  <section class="panel">
+    <span class="panel-label">spots</span>
+    <div class="grid-2">
+      {spots.map((entry) => {
+        const lines = linesFor(entry.id, entry.data);
+        const google = googleMapsSearchUrl(entry.data.address);
+        const apple = appleMapsSearchUrl(entry.data.address);
+        return (
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm);">
+              <a
+                class="card-title"
+                style="min-width: 0;"
+                href={entry.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >{displayName(entry.data.name)}</a>
+              <span class="tag" style="flex-shrink: 0;">{entry.data.category}</span>
+            </div>
+            {lines.map((line) => (
+              <p
+                class={line.kind === 'price' ? 'card-description' : 'card-meta'}
+                style={line.kind === 'price'
+                  ? 'margin-top: var(--space-xs); margin-bottom: 0;'
+                  : 'margin-bottom: 0; margin-top: var(--space-sm);'}
+              >{line.text}</p>
+            ))}
+            <p class="card-meta" style="margin-bottom: 0; margin-top: var(--space-sm);">
+              <a href={google} target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <span aria-hidden="true"> · </span>
+              <a href={apple} target="_blank" rel="noopener noreferrer">Apple Maps</a>
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

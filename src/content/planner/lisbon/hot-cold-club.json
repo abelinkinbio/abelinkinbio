@@ -1,0 +1,24 @@
+{
+  "name": "Hot Cold Club",
+  "category": "wellness",
+  "subcategory": "sauna_cold_plunge",
+  "address": "Rua da Palmeira 33A, 1200-311 Lisboa, Portugal",
+  "lat": 38.7147151,
+  "lng": -9.1501415,
+  "url": "https://www.thehotcoldclub.com",
+  "day_pass": {
+    "available": true,
+    "price_eur": null,
+    "includes": "Single session: 2 hours (Time Out, 2025), max 12 people; two 88C saunas, four ice baths at different temperatures, hot plunge, terrace and cafe; 2 towels included (extra towel 1 EUR). 18+ only.",
+    "source_url": "https://www.lisbonsaunas.com/saunas/the-hot-cold-club",
+    "checked": "2026-12-08"
+  },
+  "class": {
+    "available": false,
+    "price_eur": null,
+    "includes": null,
+    "source_url": null
+  },
+  "hours": "Mon-Sun 08:30-17:30 (official site)",
+  "notes": "Confident match for 'hot and cold club'. Single-session price is not published on the official site; book via the Glofox app or web portal (https://www.thehotcoldclub.com/book-now). Third-party Lisbon Saunas (2026) says EUR 28 per session; Time Out Lisboa (Feb 2025) said EUR 24. Official vouchers page (https://www.thehotcoldclub.com/vouchers) sells a 5-session pack for 95 EUR and a 10-session pack for 170 EUR. Coordinates from Apple Maps place centre."
+}

@@ -73,3 +73,7 @@ Schemas live in `src/content.config.ts`. `draft: true` is omitted from every pag
 - `googleMaps`, `appleMaps`: optional place URLs. Without one, that link is a name-plus-city search
 - `tags`: string array, default `[]`. Stored for later. Not rendered
 - `draft`: boolean, default `false`
+
+**Have a day** — `src/content/planner/<city>/<place>.json`. Data for the future planner. `/livedin` does not load this collection, so these spots are not cards, pins, or category counts. `category` is `wellness`. `price_eur` stays null when no official price is stored. Academia Life Club and Amplify are the Santos branches; Abe has not confirmed that choice.
+
+`/livedin/wellness` is an unlisted share page for the Lisbon entries. It is not linked from the nav or `/livedin`, and it sets `noindex`. The site has no sitemap and no RSS feed. Card titles drop a trailing Santos suffix; the stored names are unchanged.
