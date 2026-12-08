@@ -2,7 +2,7 @@
 
 Static Astro site (`output: "static"` in `astro.config.mjs`). `npm run deploy` runs `astro build && wrangler deploy`. Cloudflare Workers serves `./dist` as assets (`wrangler.jsonc`, Worker name `abelinkinbio`, `not_found_handling: "404-page"`). `worker/index.ts` handles `POST /api/livedin/recommend` plus public coffee reads `GET /api/coffee/status` and `GET /api/coffee/heatmap` (`assets.run_worker_first` is `/api/*`). `astro build` writes `.cache/livedin-catalog.json` from the lived-in collection; the worker bundles that file, so build before `wrangler dev` or `wrangler deploy`. `askModel` sends that Workers AI call through AI Gateway `livedin` (create that gateway first; only id `default` is auto-created), including on the `previews` AI binding.
 
-Coffee reads stay empty until the separate coffee Worker exists. With `COFFEE_API_URL` unset, `/api/coffee/status` is `{ caffeinated: false, expiresAt: null, lastCoffeeAt: null }` and `/api/coffee/heatmap` is `{ year, days: [] }`. Set `COFFEE_API_URL` to that Worker's public origin (no path, no credentials) to proxy those two GETs. It is not a service binding. Add a binding only after that Worker is deployed; a binding to a missing service fails publish.
+`wrangler.jsonc` sets `COFFEE_API_URL` to `https://is-abe-caffeinated.abraham-carryl.workers.dev` (origin only, no credentials). `/api/coffee/status` and `/api/coffee/heatmap` proxy that origin. It is not a service binding. With the var unset, status is `{ caffeinated: false, expiresAt: null, lastCoffeeAt: null }` and the heatmap is `{ year, days: [] }`.
 
 The coffee Worker is behind Cloudflare Access (service auth). `worker/coffee.ts` sends `CF-Access-Client-Id` and `CF-Access-Client-Secret` from the Worker secrets `COFFEE_ACCESS_CLIENT_ID` and `COFFEE_ACCESS_CLIENT_SECRET` (set with `wrangler secret put`, never in `vars`). Browsers only call the same-origin `/api/coffee/*` routes, so the token never reaches the page. If either secret is missing no header is sent; once Access is enforced the routes then answer the empty status. Preview builds do not inherit these secrets.
 
@@ -32,25 +32,30 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `/playground` | `src/pages/playground/index.astro` |
 | `/blog` | `src/pages/blog/index.astro` |
 | `/blog/[slug]` | `src/pages/blog/[slug].astro` |
+| `/blog/what-im-reading` | `src/pages/blog/what-im-reading/index.astro` |
+| `/blog/what-im-reading/[slug]` | `src/pages/blog/what-im-reading/[slug].astro` |
 | `/livedin` | `src/pages/livedin/index.astro` |
+| `/livedin/wellness` | `src/pages/livedin/wellness.astro` |
 | `POST /api/livedin/recommend` | `worker/index.ts` |
 | `GET /api/coffee/status` | `worker/coffee.ts` |
 | `GET /api/coffee/heatmap` | `worker/coffee.ts` |
 | `/404` | `src/pages/404.astro` |
 
-`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro`. `src/components/CoffeeStatus.astro` sits under the `@abelinkinbio` handle on every page and links to `/blog/is-abe-caffeinated`. Hover swaps the words to "how this works" and shows a small arrow. That post renders `src/components/CoffeeHeatmap.astro` above the note. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
+`src/layouts/BaseLayout.astro` wraps every page (nav: Home, Bio, Playground, Field Notes, City Guides) and emits the canonical link plus Open Graph and Twitter card tags. Home also uses `src/components/Globe.astro` and `src/components/Mascot.astro` (a pixel cat runs in at the bottom of the page, waves, and leaves, once per load). `src/components/CoffeeStatus.astro` sits under the `@abelinkinbio` handle on every page and links to `/blog/is-abe-caffeinated`. Hover swaps the words to "how this works" and shows a small arrow. That post renders `src/components/CoffeeHeatmap.astro` above the note. The favicon is `public/favicon.svg`. Link previews use a page's cover image when it has one, and `public/og.png` (1200×630) otherwise.
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 
-`/livedin` is one page: tabs for Lisbon, D.C., and ATX, a Leaflet map (OpenStreetMap tiles), and review cards. There are no `/livedin/[city]` routes and no per-review pages. The ask bar (`src/components/LivedInAsk.astro`) sits under the page title and above the map. It posts the text they typed, the browser's local time, the active city tab, and the referrer path. A city or neighborhood in the text (Lisbon areas, Lisbon, D.C., ATX, Austin) overrides the tab, and a time in the text such as midnight overrides the clock. `too far` stays in that city. Playground entries are cards; there are no per-project pages.
+`/livedin` has tabs for Lisbon, D.C., and ATX, a Leaflet map (OpenStreetMap tiles), and review cards. There are no `/livedin/[city]` routes and no per-review pages. The Lisbon spots list pins a Have a day card first. It is not a review, has no map pin, and opens a coming-soon dialog. The ask bar (`src/components/LivedInAsk.astro`) sits under the page title and above the map. It posts the text they typed, the browser's local time, the active city tab, and the referrer path. A city or neighborhood in the text (Lisbon areas, Lisbon, D.C., ATX, Austin) overrides the tab, and a time in the text such as midnight overrides the clock. `too far` stays in that city. Playground entries are cards; there are no per-project pages.
 
 ## Content
 
-Schemas live in `src/content.config.ts`. `draft: true` is omitted from every page (default `false`). Only blog posts render their markdown body. Playground and city-guide markdown bodies are not rendered.
+Schemas live in `src/content.config.ts`. `draft: true` is omitted from every page (default `false`). Blog posts render their markdown body. A library entry renders its body when it has one. Playground and city-guide markdown bodies are not rendered.
 
-**Blog** — `src/content/blog/<slug>.md` becomes `/blog/<slug>`.
+**Blog** — `src/content/blog/<slug>.md` becomes `/blog/<slug>`. `what-im-reading` is served by `src/pages/blog/what-im-reading/index.astro` instead of `[slug].astro`.
 
-- `title`, `description`, `date` (required; `date` sorts the list)
+- `title`, `description` (required)
+- `date`: optional. A missing date stays on the list and, after `order`, sorts as oldest
+- `order`: optional positive integer. `sortBlogPosts` in `src/lib/posts.ts` puts those posts first (low to high), then newest `date`, then title. Home Field Notes and `/blog` use that sort. `my-first-coffee-setup.md` is `order: 1` and has no date
 - `tags`: string array, default `[]`
 - `image`: optional cover. A site path (`/images/a.png`) or an absolute URL. Link previews use `public/og.png` when it is omitted
 - `draft`: boolean, default `false`
@@ -71,7 +76,18 @@ Schemas live in `src/content.config.ts`. `draft: true` is omitted from every pag
 - `category`: `dinner`, `date-nite`, `late-nite`, `coffee`, `breakfast`, `lunch`, `drinks`, `delivery`, or `misc` (default)
 - `coordinates`: optional `{ lat, lng }`, used only to drop the map pin
 - `googleMaps`, `appleMaps`: optional place URLs. Without one, that link is a name-plus-city search
-- `tags`: string array, default `[]`. Stored for later. Not rendered
+- `tags`: string array, default `[]`. Not rendered on the page. The ask catalog sends them
+- `draft`: boolean, default `false`
+
+**Library** — `src/content/library/<slug>.md` becomes `/blog/what-im-reading/<slug>`. The shelf page lists `read` books as spines and covers, and `reading` books on a line.
+
+- `title`, `author` (required)
+- `status`: `read` (default) or `reading`
+- `source`: optional (`what-im-reading` marks the January 2025 list)
+- `finished`: optional date
+- `cover`: optional
+- `slides`: string array, default `[]`. The book page shows the visual-summary carousel only when this list is non-empty. An empty list renders nothing
+- `tags`: string array, default `[]`
 - `draft`: boolean, default `false`
 
 **Have a day** — `src/content/planner/<city>/<place>.json`. Data for the future planner. `/livedin` does not load this collection, so these spots are not cards, pins, or category counts. `category` is `wellness`. `price_eur` stays null when no official price is stored. Academia Life Club and Amplify are the Santos branches; Abe has not confirmed that choice.
