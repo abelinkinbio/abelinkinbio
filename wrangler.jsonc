@@ -81,6 +81,9 @@
           "period": 60
         }
       }
-    ]
+    ],
+    "vars": {
+      "COFFEE_API_URL": "https://is-abe-caffeinated.abraham-carryl.workers.dev"
+    }
   }
 }

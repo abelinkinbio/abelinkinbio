@@ -4,6 +4,7 @@ import {
   type AskInput,
   type CatalogPlace,
   buildPrompt,
+  loadCatalog,
   parseBody,
   parseModelOutput,
   resolve,
@@ -15,12 +16,15 @@ import {
 const SAMPLE = "it's midnight and i want a quick bite on my way home to principe real";
 
 function place(partial: Pick<CatalogPlace, 'id' | 'name' | 'category' | 'city'> & Partial<CatalogPlace>): CatalogPlace {
-  return {
+  const [row] = loadCatalog([{
     emoji: '📍',
     tags: [],
     description: 'SECRET_BODY_TEXT',
+    body: 'SECRET_BODY_TEXT',
     ...partial,
-  };
+  }]);
+  if (!row) throw new Error('place fixture was dropped');
+  return row;
 }
 
 function ask(partial: Partial<AskInput> = {}): AskInput {
@@ -134,17 +138,28 @@ test('the sample prompt picks a Lisbon late-nite-appropriate place', () => {
 });
 
 test('the sample line is conversation, with tags and no distance', () => {
-  const places = [
-    place({
+  const places = loadCatalog([
+    {
       id: 'lisbon/da-noi',
       name: 'Da Noi',
+      emoji: '📍',
       category: 'dinner',
       city: 'lisbon',
       tags: ['late-nite', 'lapa'],
       description: 'SECRET_BODY_TEXT',
-    }),
-    place({ id: 'atx/lunch', name: 'Lunch', category: 'lunch', city: 'atx' }),
-  ];
+      body: 'SECRET_BODY_TEXT',
+    },
+    {
+      id: 'atx/lunch',
+      name: 'Lunch',
+      emoji: '📍',
+      category: 'lunch',
+      city: 'atx',
+      tags: [],
+      description: 'SECRET_BODY_TEXT',
+      body: 'SECRET_BODY_TEXT',
+    },
+  ]);
   const input = ask({
     mood: SAMPLE,
     hour: 15,
