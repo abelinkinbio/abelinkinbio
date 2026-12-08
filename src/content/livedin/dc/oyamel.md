@@ -8,6 +8,8 @@ tags: ["tacos"]
 coordinates:
   lat: 38.896
   lng: -77.023
+googleMaps: "https://www.google.com/maps?cid=12121242196856729399"
+appleMaps: "https://maps.apple.com/place?place-id=I9200A64136D2AB2A"
 draft: true
 ---
 
