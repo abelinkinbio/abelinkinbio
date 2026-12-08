@@ -35,6 +35,7 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 | `/blog/what-im-reading` | `src/pages/blog/what-im-reading/index.astro` |
 | `/blog/what-im-reading/[slug]` | `src/pages/blog/what-im-reading/[slug].astro` |
 | `/livedin` | `src/pages/livedin/index.astro` |
+| `/livedin/wellness` | `src/pages/livedin/wellness.astro` |
 | `POST /api/livedin/recommend` | `worker/index.ts` |
 | `GET /api/coffee/status` | `worker/coffee.ts` |
 | `GET /api/coffee/heatmap` | `worker/coffee.ts` |
@@ -44,7 +45,7 @@ Wrangler is a devDependency. Log in once with `npx wrangler login`, then `npm ru
 
 `/bio` is the markup in `src/pages/bio.astro`. There is no bio collection.
 
-`/livedin` is one page: tabs for Lisbon, D.C., and ATX, a Leaflet map (OpenStreetMap tiles), and review cards. There are no `/livedin/[city]` routes and no per-review pages. The Lisbon spots list pins a Have a day card first. It is not a review, has no map pin, and opens a coming-soon dialog. The ask bar (`src/components/LivedInAsk.astro`) sits under the page title and above the map. It posts the text they typed, the browser's local time, the active city tab, and the referrer path. A city or neighborhood in the text (Lisbon areas, Lisbon, D.C., ATX, Austin) overrides the tab, and a time in the text such as midnight overrides the clock. `too far` stays in that city. Playground entries are cards; there are no per-project pages.
+`/livedin` has tabs for Lisbon, D.C., and ATX, a Leaflet map (OpenStreetMap tiles), and review cards. There are no `/livedin/[city]` routes and no per-review pages. The Lisbon spots list pins a Have a day card first. It is not a review, has no map pin, and opens a coming-soon dialog. The ask bar (`src/components/LivedInAsk.astro`) sits under the page title and above the map. It posts the text they typed, the browser's local time, the active city tab, and the referrer path. A city or neighborhood in the text (Lisbon areas, Lisbon, D.C., ATX, Austin) overrides the tab, and a time in the text such as midnight overrides the clock. `too far` stays in that city. Playground entries are cards; there are no per-project pages.
 
 ## Content
 
@@ -83,12 +84,10 @@ Schemas live in `src/content.config.ts`. `draft: true` is omitted from every pag
 - `title`, `author` (required)
 - `status`: `read` (default) or `reading`
 - `source`: optional (`what-im-reading` marks the January 2025 list)
-- `rating`: optional, 1–5
-- `started`, `finished`: optional dates
-- `isbn`, `cover`: optional
-- `slides`: string array, default `[]`
+- `finished`: optional date
+- `cover`: optional
+- `slides`: string array, default `[]`. The book page shows the visual-summary carousel only when this list is non-empty. An empty list renders nothing
 - `tags`: string array, default `[]`
-- `featured`: boolean, default `false`
 - `draft`: boolean, default `false`
 
 **Have a day** — `src/content/planner/<city>/<place>.json`. Data for the future planner. `/livedin` does not load this collection, so these spots are not cards, pins, or category counts. `category` is `wellness`. `price_eur` stays null when no official price is stored. Academia Life Club and Amplify are the Santos branches; Abe has not confirmed that choice.
