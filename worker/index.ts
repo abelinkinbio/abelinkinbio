@@ -84,6 +84,11 @@ export default {
 
 async function askModel(env: Env, prompt: string): Promise<{ id: string; reason: string } | null> {
   try {
+    // Binding types omit rejectIfBusy, so this is not an inline literal.
+    const options: AiOptions & { rejectIfBusy: true } = {
+      gateway: { id: 'livedin', skipCache: true },
+      rejectIfBusy: true,
+    };
     const result = await withTimeout(env.AI.run(MODEL, {
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
@@ -108,10 +113,7 @@ async function askModel(env: Env, prompt: string): Promise<{ id: string; reason:
       chat_template_kwargs: { enable_thinking: false },
       max_tokens: 180,
       temperature: 0.4,
-    }, {
-      gateway: { id: 'livedin', skipCache: true },
-      rejectIfBusy: true,
-    }), 12000);
+    }, options), 12000);
     return parseModelOutput(result);
   } catch (error) {
     console.error(JSON.stringify({
