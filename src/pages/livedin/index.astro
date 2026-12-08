@@ -158,16 +158,14 @@ for (const city of cities) {
           <div class="grid-2">
             {/* Lisbon only, and not a review-card, so filters and the date sort leave it first. No map pin. */}
             {city.id === 'lisbon' && (
-              <article
+              <button
                 class="card spot-pinned"
                 id="have-a-day-card"
-                role="button"
-                tabindex="0"
+                type="button"
                 aria-haspopup="dialog"
                 aria-controls="have-a-day-dialog"
-                aria-expanded="false"
               >
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
                   <span class="card-title">🚧 Have a day</span>
                   <span style="display: flex; align-items: center; gap: 6px;">
                     <span class="pin-icon" title="Pinned">
@@ -177,9 +175,9 @@ for (const city of cities) {
                     </span>
                     <span class="tag tag-blue">Coming soon</span>
                   </span>
-                </div>
-                <p class="card-description" style="margin-top: var(--space-xs); margin-bottom: 0;">Plan a weekend</p>
-              </article>
+                </span>
+                <span class="card-description" style="display: block; margin-top: var(--space-xs); margin-bottom: 0;">Plan a weekend</span>
+              </button>
             )}
             {reviews.map((review: any) => {
               const place = placeLinks(review.data, city.id);
@@ -450,6 +448,7 @@ for (const city of cities) {
     text-align: left;
     font: inherit;
     color: inherit;
+    appearance: none;
   }
   .spot-pinned .card-title { margin-bottom: 0; }
   .spot-pinned:focus-visible,
@@ -469,6 +468,7 @@ for (const city of cities) {
     max-height: calc(100vh - var(--space-lg));
     max-height: calc(100dvh - var(--space-lg));
     overflow: auto;
+    overscroll-behavior: contain;
     box-shadow: none;
   }
   .planner-dialog::backdrop {
@@ -500,88 +500,18 @@ for (const city of cities) {
   (function () {
     var card = document.getElementById('have-a-day-card');
     var dialog = document.getElementById('have-a-day-dialog');
-    if (!card || !dialog || card.dataset.ready) return;
-    card.dataset.ready = '1';
-    var closeBtn = dialog.querySelector('[data-close]');
-    var locked = null;
+    if (!card || !dialog) return;
 
-    function focusable() {
-      var nodes = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      var out = [];
-      for (var i = 0; i < nodes.length; i++) {
-        if (!nodes[i].disabled) out.push(nodes[i]);
-      }
-      return out;
-    }
-
-    function lockScroll(lock) {
-      if (lock) {
-        locked = {
-          body: document.body.style.overflow,
-          root: document.documentElement.style.overflow
-        };
-        document.body.style.overflow = 'hidden';
-        document.documentElement.style.overflow = 'hidden';
-      } else if (locked) {
-        document.body.style.overflow = locked.body;
-        document.documentElement.style.overflow = locked.root;
-        locked = null;
-      }
-    }
-
-    function open() {
-      if (dialog.open) return;
+    card.addEventListener('click', function () {
       dialog.showModal();
-      lockScroll(true);
-      card.setAttribute('aria-expanded', 'true');
-      closeBtn.focus();
-    }
+    });
 
-    function close() {
-      if (!dialog.open) return;
+    dialog.querySelector('[data-close]').addEventListener('click', function () {
       dialog.close();
-    }
-
-    dialog.addEventListener('close', function () {
-      lockScroll(false);
-      card.setAttribute('aria-expanded', 'false');
-      card.focus();
     });
 
     dialog.addEventListener('click', function (event) {
-      if (event.target === dialog) close();
-    });
-
-    dialog.addEventListener('keydown', function (event) {
-      if (event.key !== 'Tab') return;
-      var items = focusable();
-      if (!items.length) {
-        event.preventDefault();
-        return;
-      }
-      var first = items[0];
-      var last = items[items.length - 1];
-      var active = document.activeElement;
-      if (event.shiftKey) {
-        if (active === first || active === dialog) {
-          event.preventDefault();
-          last.focus();
-        }
-      } else if (active === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', function (event) {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      open();
-    });
-    closeBtn.addEventListener('click', function (event) {
-      event.stopPropagation();
-      close();
+      if (event.target === dialog) dialog.close();
     });
   })();
 </script>
