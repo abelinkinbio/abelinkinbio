@@ -27,17 +27,12 @@ function displayName(name: string): string {
   return name.replace(/ \(Santos studio\)$/, '').replace(/ \(Santos\)$/, '');
 }
 
-function santosUnconfirmed(name: string, notes: string): boolean {
-  return /santos/i.test(name) && /not confirmed/i.test(notes);
-}
-
 function linesFor(
   id: string,
-  data: { name: string; notes: string; class: { price_eur: number | null } },
+  data: { class: { price_eur: number | null } },
 ): Line[] {
-  // The estimate label, and the line that followed it, are not shown.
-  // Academia's following line was the unconfirmed-branch note.
-  // Hot Cold's following line was the official pack prices.
+  // Each card is the price only. The qualifier label and the line
+  // under it stay in the JSON notes, not on the card.
   if (id === 'lisbon/academia-life-club') {
     return [{ text: 'about €30 day pass', kind: 'price' }];
   }
@@ -45,14 +40,7 @@ function linesFor(
     return [{ text: 'about €28 per session', kind: 'price' }];
   }
   if (data.class.price_eur != null) {
-    const lines: Line[] = [
-      { text: `€${data.class.price_eur} single class`, kind: 'price' },
-      { text: 'Official.', kind: 'meta' },
-    ];
-    if (santosUnconfirmed(data.name, data.notes)) {
-      lines.push({ text: 'Santos branch unconfirmed.', kind: 'meta' });
-    }
-    return lines;
+    return [{ text: `€${data.class.price_eur} single class`, kind: 'price' }];
   }
   return [{ text: 'Price not published.', kind: 'meta' }];
 }
