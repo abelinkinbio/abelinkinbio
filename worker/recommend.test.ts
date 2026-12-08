@@ -18,7 +18,6 @@ function place(partial: Pick<CatalogPlace, 'id' | 'name' | 'category' | 'city'> 
   return {
     emoji: '📍',
     tags: [],
-    description: 'SECRET_BODY_TEXT',
     ...partial,
   };
 }
@@ -141,7 +140,6 @@ test('the sample line is conversation, with tags and no distance', () => {
       category: 'dinner',
       city: 'lisbon',
       tags: ['late-nite', 'lapa'],
-      description: 'SECRET_BODY_TEXT',
     }),
     place({ id: 'atx/lunch', name: 'Lunch', category: 'lunch', city: 'atx' }),
   ];
@@ -155,7 +153,6 @@ test('the sample line is conversation, with tags and no distance', () => {
   assert.match(prompt, /They wrote: it's midnight and i want a quick bite on my way home to principe real/);
   assert.match(prompt, /tags=late-nite,lapa/);
   assert.match(prompt, /area=Lisbon/);
-  assert.equal(prompt.includes('SECRET_BODY_TEXT'), false);
   assert.equal(/\bkm\b|coords|latitude|longitude/.test(prompt), false);
 });
 
