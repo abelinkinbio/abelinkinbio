@@ -1,0 +1,24 @@
+{
+  "name": "Academia Life Club (Santos)",
+  "category": "wellness",
+  "subcategory": "gym",
+  "address": "Rua da Cintura do Porto a Santos, Armazém J, 1200-109 Lisboa, Portugal",
+  "lat": 38.7059332,
+  "lng": -9.1529782,
+  "url": "https://academialifeclub.pt/clube-santos/",
+  "day_pass": {
+    "available": true,
+    "price_eur": null,
+    "includes": "General gym access per third-party listing. Club has gym floor, cardio, free weights, group-class studios, heated pool, sauna and Turkish bath. Not confirmed whether a day pass covers pool, sauna or classes.",
+    "source_url": "https://workoutfrom.com/lisbon/academia-life-club-santos",
+    "checked": "2026-12-08"
+  },
+  "class": {
+    "available": null,
+    "price_eur": null,
+    "includes": null,
+    "source_url": null
+  },
+  "hours": "Mon-Fri 07:00-22:00; Sat, Sun and holidays 09:00-17:00 (official contact page)",
+  "notes": "Likely 'academia' = Abe's gym; not confirmed which branch (Santos assumed). Official site publishes no day-pass price; third-party WorkoutFrom lists Day Pass 30 EUR and 1 Week Pass 70 EUR; a customer review dated 05/10/2026 reports paying 29.95 EUR for a day pass (https://horario-loja.pt/academia-life-club-santos-484715.html). Official site advertises a free 1-day trial via contact form (https://academialifeclub.pt/experimentar-a-academia/). Abe's stated annual membership of about EUR 792 could not be verified. Exact price: ask Santos reception +351 21 393 4020. Coordinates from Apple Maps place centre, approx 50 m. Some directories give the address as Av. Brasilia 254."
+}
