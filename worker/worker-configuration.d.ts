@@ -4,9 +4,6 @@ interface __BaseEnv_Env {
 	RECOMMEND_LIMIT: RateLimit;
 	AI: Ai;
 	COFFEE_API_URL: string;
-	// Worker secrets (wrangler secret put). Not in vars, so cf-typegen does not emit them.
-	COFFEE_ACCESS_CLIENT_ID?: string;
-	COFFEE_ACCESS_CLIENT_SECRET?: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
