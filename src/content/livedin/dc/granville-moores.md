@@ -8,6 +8,8 @@ tags: ["h-street"]
 coordinates:
   lat: 38.9
   lng: -76.995
+googleMaps: "https://www.google.com/maps?cid=12642049959838845943"
+appleMaps: "https://maps.apple.com/place?place-id=IC0FE50703E173CE2"
 draft: true
 ---
 
