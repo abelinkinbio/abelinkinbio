@@ -31,7 +31,7 @@ export function bookSlug(id: string): string {
 export const READING_POST_PATH = '/blog/what-im-reading';
 
 /** Original January 2025 list order, so the shelf matches the post it replaces. */
-export const WHAT_IM_READING_ORDER = [
+const WHAT_IM_READING_ORDER = [
   'ego-is-the-enemy',
   'the-inner-game-of-tennis',
   'the-psychology-of-money',
@@ -58,7 +58,7 @@ export const WHAT_IM_READING_ORDER = [
 ] as const;
 
 /** Currently reading, in the order Abe named them. */
-export const READING_NOW_ORDER = [
+const READING_NOW_ORDER = [
   'tracers-in-the-dark',
   'the-courage-to-be-disliked',
 ] as const;

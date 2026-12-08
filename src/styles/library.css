@@ -168,21 +168,6 @@
   display: block;
 }
 
-.carousel-placeholder-kicker {
-  font-size: 0.55rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.carousel-placeholder-body {
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  color: var(--color-muted);
-  margin: 0;
-}
-
-
 .reading-now-line {
   display: flex;
   flex-wrap: wrap;
