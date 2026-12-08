@@ -217,6 +217,8 @@ for (const city of cities) {
         <button class="btn" type="button" data-close>close</button>
       </div>
       <p>Coming soon. A weekend in Portugal will get planned here.</p>
+      <!-- Future mount point for the gen-UI Portugal weekend planner. -->
+      <div id="genui-planner-root"></div>
     </div>
   </dialog>
 
@@ -466,6 +468,7 @@ for (const city of cities) {
     max-height: calc(100vh - var(--space-lg));
     max-height: calc(100dvh - var(--space-lg));
     overflow: auto;
+    overscroll-behavior: contain;
     box-shadow: none;
   }
   .planner-dialog::backdrop {
@@ -499,17 +502,76 @@ for (const city of cities) {
     var dialog = document.getElementById('have-a-day-dialog');
     if (!card || !dialog) return;
 
+    // showModal() traps focus and closes on Escape, but the page
+    // behind a modal dialog still scrolls. iOS Safari is the
+    // case overflow:hidden does not cover, so the body is fixed
+    // at the current scroll offset until close.
+    var scrollY = 0;
+    var locked = false;
+
+    function lockScroll() {
+      if (locked) return;
+      scrollY = window.scrollY || window.pageYOffset || 0;
+      var gutter = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = '-' + scrollY + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      if (gutter > 0) document.body.style.paddingRight = gutter + 'px';
+      locked = true;
+    }
+
+    function unlockScroll() {
+      if (!locked) return;
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.paddingRight = '';
+      locked = false;
+      var root = document.documentElement;
+      var behavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = behavior;
+    }
+
+    function onBackgroundGesture(event) {
+      if (!locked) return;
+      // The dialog's own content can scroll. The backdrop and the
+      // page behind it cannot, which is what iOS otherwise still allows.
+      if (event.target !== dialog && dialog.contains(event.target)) return;
+      event.preventDefault();
+    }
+
     card.addEventListener('click', function () {
-      dialog.showModal();
+      if (dialog.open) return;
+      lockScroll();
+      try {
+        dialog.showModal();
+      } catch (err) {
+        unlockScroll();
+      }
     });
 
     dialog.querySelector('[data-close]').addEventListener('click', function () {
       dialog.close();
     });
 
+    dialog.addEventListener('close', unlockScroll);
+
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close();
     });
+
+    document.addEventListener('wheel', onBackgroundGesture, { passive: false });
+    document.addEventListener('touchmove', onBackgroundGesture, { passive: false });
   })();
 </script>
 
