@@ -1,16 +1,4 @@
 {
-  // ─────────────────────────────────────────────────────────────
-  // Wrangler configuration for Cloudflare Workers
-  //
-  // This tells Cloudflare Workers how to serve the site.
-  // The "assets" section points to Astro's build output folder.
-  // Static asset requests (HTML, CSS, JS, images) are served
-  // for FREE — you don't pay per request.
-  //
-  // To deploy: npm run deploy (or: astro build && wrangler deploy)
-  // To preview locally: wrangler dev
-  // ─────────────────────────────────────────────────────────────
-
   "$schema": "node_modules/wrangler/config-schema.json",
 
   // This becomes your Worker name in the Cloudflare dashboard.

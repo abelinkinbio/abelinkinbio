@@ -1,21 +1,4 @@
 ---
-// ─────────────────────────────────────────────────────────────
-// Lived In — Tabbed City Guide
-//
-// A single page with three tabs: Lisbon (default), D.C., ATX.
-// Each tab shows a Leaflet map, category filters, and review
-// cards for that city.
-//
-// Cards and map popups show the place name and link to a maps
-// search for that name plus city. Coordinates are only used to
-// drop pins. No individual review sub-pages — the card is enough.
-//
-// How it works: All three cities' HTML is rendered at build time.
-// Client-side JS toggles visibility and initializes Leaflet maps.
-// Maps in hidden tabs get invalidateSize() called on tab switch
-// because Leaflet can't measure a hidden container properly.
-// ─────────────────────────────────────────────────────────────
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LivedInAsk from '../../components/LivedInAsk.astro';
 import { getCollection } from 'astro:content';
@@ -100,14 +83,12 @@ for (const city of cities) {
 
   <link slot="head" rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-  <!-- ─── Page Header ──────────────────────────────────────── -->
   <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-lg);">
     <h1>City Guides</h1>
   </div>
 
   <LivedInAsk />
 
-  <!-- ─── City Tabs ────────────────────────────────────────── -->
   <div class="city-tabs" style="display: flex; gap: 0; margin-bottom: var(--space-xl); border-bottom: 1px solid var(--color-grid);">
     {cities.map((city, i) => (
       <button
@@ -121,7 +102,6 @@ for (const city of cities) {
     ))}
   </div>
 
-  <!-- ─── Tab Panels ───────────────────────────────────────── -->
   {cities.map((city, i) => {
     const reviews = reviewsByCity[city.id];
     const categories = categoriesByCity[city.id];
@@ -132,13 +112,11 @@ for (const city of cities) {
         data-city={city.id}
         style={i !== 0 ? 'display: none;' : ''}
       >
-        <!-- Map -->
         <div class="map-container panel" style="margin-bottom: var(--space-xl);">
           <span class="panel-label">map · {city.name.toLowerCase()}</span>
           <div id={`map-${city.id}`} class="city-map" style="width: 100%; height: 100%;"></div>
         </div>
 
-        <!-- Category filter tags -->
         {categories.length > 1 && (
           <div style="margin-bottom: var(--space-lg); display: flex; gap: var(--space-xs); flex-wrap: wrap;">
             <button class="tag tag-blue category-filter active" data-city={city.id} data-category="all">
@@ -152,7 +130,6 @@ for (const city of cities) {
           </div>
         )}
 
-        <!-- Reviews grid -->
         <section class="panel">
           <span class="panel-label">spots</span>
           <div class="grid-2">
@@ -222,10 +199,8 @@ for (const city of cities) {
     </div>
   </dialog>
 
-<!-- Leaflet JS -->
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<!-- ─── Map + Tab + Filter Logic ─────────────────────────── -->
 <script is:inline data-pins-by-city={JSON.stringify(pinsByCity)}>
   (function() {
     var script = document.currentScript;
@@ -391,7 +366,6 @@ for (const city of cities) {
   })();
 </script>
 
-<!-- ─── Styles ─────────────────────────────────────────────── -->
 <style>
   .city-tab {
     font-family: var(--font-body);
@@ -516,7 +490,6 @@ for (const city of cities) {
   })();
 </script>
 
-<!-- ─── Leaflet Blueprint Overrides (global) ──────────────── -->
 <style is:global>
   .map-container > .city-map {
     background: var(--color-bg);
