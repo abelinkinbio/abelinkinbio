@@ -3,7 +3,6 @@ order: 4
 title: Tools I'm Using
 description: Tools I use most days
 date: 2026-02-16
-draft: false
 tags:
   - habits
   - hacking

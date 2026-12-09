@@ -4,7 +4,6 @@ description: "Upstyled comfort food"
 date: 2021-06-15
 emoji: "🦚"
 category: "breakfast"
-tags: []
 coordinates:
   lat: 30.2457
   lng: -97.7622
