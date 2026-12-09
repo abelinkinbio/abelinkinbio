@@ -1,7 +1,3 @@
-// Shared coffee-log shapes for the header status, the explainer heatmap,
-// and the public read routes. Live numbers come from the coffee Worker.
-// Until that Worker exists, callers use the empty values.
-
 /** Field Note that explains the dot. */
 export const COFFEE_EXPLAINER_HREF = '/blog/is-abe-caffeinated';
 
