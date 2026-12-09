@@ -21,28 +21,20 @@ function appleMapsSearchUrl(query: string): string {
   return `https://maps.apple.com/?q=${encodeURIComponent(query)}`;
 }
 
-type Line = { text: string; kind: 'price' | 'meta' };
-
 function displayName(name: string): string {
   return name.replace(/ \(Santos studio\)$/, '').replace(/ \(Santos\)$/, '');
 }
 
-function linesFor(
+function priceLine(
   id: string,
   data: { class: { price_eur: number | null } },
-): Line[] {
+): string | null {
   // Each card is the price only. The qualifier label and the line
   // under it stay in the JSON notes, not on the card.
-  if (id === 'lisbon/academia-life-club') {
-    return [{ text: 'about €30 day pass', kind: 'price' }];
-  }
-  if (id === 'lisbon/hot-cold-club') {
-    return [{ text: 'about €28 per session', kind: 'price' }];
-  }
-  if (data.class.price_eur != null) {
-    return [{ text: `€${data.class.price_eur} single class`, kind: 'price' }];
-  }
-  return [{ text: 'Price not published.', kind: 'meta' }];
+  if (id === 'lisbon/academia-life-club') return 'about €30 day pass';
+  if (id === 'lisbon/hot-cold-club') return 'about €28 per session';
+  if (data.class.price_eur != null) return `€${data.class.price_eur} single class`;
+  return null;
 }
 ---
 
@@ -58,7 +50,7 @@ function linesFor(
     <span class="panel-label">spots</span>
     <div class="grid-2">
       {spots.map((entry) => {
-        const lines = linesFor(entry.id, entry.data);
+        const line = priceLine(entry.id, entry.data);
         const google = googleMapsSearchUrl(entry.data.address);
         const apple = appleMapsSearchUrl(entry.data.address);
         return (
@@ -73,14 +65,12 @@ function linesFor(
               >{displayName(entry.data.name)}</a>
               <span class="tag" style="flex-shrink: 0;">{entry.data.category}</span>
             </div>
-            {lines.map((line) => (
-              <p
-                class={line.kind === 'price' ? 'card-description' : 'card-meta'}
-                style={line.kind === 'price'
-                  ? 'margin-top: var(--space-xs); margin-bottom: 0;'
-                  : 'margin-bottom: 0; margin-top: var(--space-sm);'}
-              >{line.text}</p>
-            ))}
+            <p
+              class={line ? 'card-description' : 'card-meta'}
+              style={line
+                ? 'margin-top: var(--space-xs); margin-bottom: 0;'
+                : 'margin-bottom: 0; margin-top: var(--space-sm);'}
+            >{line ?? 'Price not published.'}</p>
             <p class="card-meta" style="margin-bottom: 0; margin-top: var(--space-sm);">
               <a href={google} target="_blank" rel="noopener noreferrer">Google Maps</a>
               <span aria-hidden="true"> · </span>
