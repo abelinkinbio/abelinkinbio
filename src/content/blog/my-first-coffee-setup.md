@@ -1,6 +1,6 @@
 ---
 order: 1
-title: My First Coffee Setup ☕
+title: My First Coffee Setup
 description: Opening a café in my kitchen
 tags:
   - hacking
@@ -8,8 +8,6 @@ tags:
 ---
 
 For as long as I can remember, I wanted to [break into tech](abelinkinbio.com/posts/listen-write-build). After nearly a decade, most of my days are spent plotting my escape. I think back to some of my first work experiences and how satisfying they were. The work was so measurable. I often lament that working at Chick-fil-A was the best job I ever had. I clocked in, managed my station, and tried to stay ahead of the rush. If I did, I could start breaking down early and help the team go home shortly after close. If I got behind we stayed late. The rules in between were clear and success was easy to measure. I [love my job](/bio) today but success is much more abstract. And I think that's a huge part of why I look back on my earliest jobs thinking how good I had it.
-
-!["I wish there was a way to know you're in \"the good old days\", before you've actually left them." — Andy Bernard, The Office](/images/blog/good-old-days.jpg)
 
 I've always been fascinated by the unit economics of a coffee shop. Especially in Lisbon where they're absolutely everywhere. One opens 500 meters from another and they both are independently successful. Good community, vibes, and treats seem to be the only requirement for success. I'm sure it's not, but so it seems.
 
