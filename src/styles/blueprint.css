@@ -45,17 +45,34 @@ body {
 }
 
 /* ─── BACKGROUNDS ───────────────────────────────────────────── */
-.bg-dot {
-  background-color: var(--color-bg);
+/* Dot grid acts like borders: full strength at the viewport edges, fading
+   to almost nothing by the time it reaches the fixed 960px content column.
+   Symmetric left/right. Fixed layer so it doesn't shift with page height. */
+.bg-dot { background-color: var(--color-bg); }
+.bg-dot::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: radial-gradient(circle, var(--color-grid) 1.2px, transparent 1.2px);
   background-size: var(--grid-size) var(--grid-size);
+  --edge: max(calc((100% - 960px) / 2), 96px);
+  -webkit-mask-image: linear-gradient(90deg,
+    #000 0, rgba(0,0,0,.55) calc(var(--edge) * .4), rgba(0,0,0,.14) calc(var(--edge) * .8), rgba(0,0,0,.05) var(--edge),
+    rgba(0,0,0,.05) calc(100% - var(--edge)),
+    rgba(0,0,0,.14) calc(100% - var(--edge) * .8), rgba(0,0,0,.55) calc(100% - var(--edge) * .4), #000 100%);
+  mask-image: linear-gradient(90deg,
+    #000 0, rgba(0,0,0,.55) calc(var(--edge) * .4), rgba(0,0,0,.14) calc(var(--edge) * .8), rgba(0,0,0,.05) var(--edge),
+    rgba(0,0,0,.05) calc(100% - var(--edge)),
+    rgba(0,0,0,.14) calc(100% - var(--edge) * .8), rgba(0,0,0,.55) calc(100% - var(--edge) * .4), #000 100%);
 }
 
 /* ─── TYPOGRAPHY ────────────────────────────────────────────── */
 .logo { font-family: var(--font-logo); font-size: 0.75rem; letter-spacing: 0.02em; line-height: 1.4; color: var(--color-text); text-decoration: none; }
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; line-height: 1.2; letter-spacing: 0.02em; }
 h1 { font-size: 2.5rem; } h2 { font-size: 2rem; } h3 { font-size: 1.5rem; } h4 { font-size: 1.25rem; }
-p { margin-bottom: var(--space-lg); max-width: 65ch; }
+p { margin-bottom: var(--space-lg); } /* no measure cap: text runs the full width of the 960px column */
 a { color: var(--color-interactive); text-decoration: none; transition: color var(--transition-fast); }
 a:hover { color: var(--color-text); }
 .label { font-family: var(--font-body); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-muted); }
@@ -124,7 +141,8 @@ hr { border: none; border-top: 1px solid var(--color-border); margin: var(--spac
 .pin-icon svg { width: 13px; height: 13px; }
 
 /* ─── BIO PROFILE MARKS ────────────────────────────────────── */
-.bio-copy { margin-bottom: var(--space-md); max-width: 70ch; }
+.bio-copy { margin-bottom: var(--space-md); }
+.bio-copy strong { color: var(--color-text); font-weight: 700; }
 .bio-profiles { display: flex; align-items: center; gap: var(--space-md); }
 .bio-profiles a { display: inline-flex; color: var(--color-muted); line-height: 0; }
 .bio-profiles a:hover { color: var(--color-text); }
@@ -161,4 +179,73 @@ hr { border: none; border-top: 1px solid var(--color-border); margin: var(--spac
 @media (max-width: 480px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .site-container { padding: var(--space-md); }
+}
+
+/* ─── LONG-FORM: same fixed column + edges as the homepage ──── */
+/* Container stays 960px (same as home). Long-form text is left-aligned and
+   runs edge to edge of that column, lining up with panel borders and header/footer rules. */
+.post-content { font-size: 0.9375rem; line-height: 1.75; text-align: left; }
+.post-content :is(p, ul, ol, blockquote, h2, h3, h4, pre, table) { max-width: none; }
+.post-content :is(ul, ol) { padding-left: 1.4em; margin-bottom: var(--space-lg); }
+.post-content h2, .post-content h3 { margin: var(--space-xl) 0 var(--space-sm); }
+.post-content img { max-width: 100%; height: auto; display: block; margin: var(--space-lg) 0; }
+.post-header p { max-width: none; }
+
+/* ─── RESUME PLACEHOLDER ────────────────────────────────────── */
+/* Work history stacked the way AJ Gerstenhaber's page does it: a company
+   label on a rule, then roles with a date line and arrow bullets. Chrome
+   stays blueprint — panel, mono, borders — and every entry is fake. */
+.resume-panel { margin-top: var(--space-xl); }
+.resume-note {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-lg);
+}
+.resume-heading { margin-bottom: var(--space-lg); }
+.resume-company + .resume-company { margin-top: var(--space-xl); }
+.resume-company-name {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-interactive);
+  padding-bottom: var(--space-xs);
+  margin: 0 0 var(--space-md);
+}
+.resume-role + .resume-role {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+.resume-role h4 {
+  font-size: 1.35rem;
+  margin: 0 0 var(--space-xs);
+}
+.resume-meta {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+.resume-role ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.resume-role li {
+  position: relative;
+  padding-left: 1.15em;
+  margin-bottom: var(--space-xs);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.resume-role li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--color-interactive);
 }
