@@ -4,7 +4,6 @@ description: "favorite cookie in Lisbon"
 date: 2026-12-08
 emoji: "☕️"
 category: "coffee"
-tags: []
 coordinates:
   lat: 38.7175806
   lng: -9.1475099

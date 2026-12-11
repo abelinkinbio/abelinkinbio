@@ -4,7 +4,6 @@ description: "Breakfast"
 date: 2026-11-16
 emoji: "🥞"
 category: "breakfast"
-tags: []
 coordinates:
   lat: 38.708506
   lng: -9.151475
